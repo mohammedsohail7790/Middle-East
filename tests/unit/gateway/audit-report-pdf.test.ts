@@ -31,7 +31,8 @@ describe('audit report PDF', () => {
     expect(t).toContain('Key Assumptions & Risks');
     expect(t).toContain('www.hallaai.com');
     expect(t).toContain('audit fee is credited toward your implementation');
-    expect(t).toContain('Powered by Clean Room LLC (dba Vertex Connect)');
+    expect(t).not.toContain('Clean Room');
+    expect(t).not.toContain('Vertex Connect');
   });
 
   it('never prints hours, rates or the internal section', async () => {

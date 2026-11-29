@@ -17,7 +17,7 @@ describe('forRtl', () => {
   });
 
   it('keeps several Latin words together as one run', () => {
-    expect(forRtl('بدعم من Clean Room LLC')).toContain('CLL mooR naelC');
+    expect(forRtl('بدعم من Open Source Tools')).toContain('slooT ecruoS nepO');
   });
 
   it('mirrors brackets that sit in Arabic text', () => {
