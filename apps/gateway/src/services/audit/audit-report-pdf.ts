@@ -63,7 +63,6 @@ const COPY = {
     date: 'Date',
     auditFee: 'Audit fee',
     signatory: 'Halla AI',
-    signatoryNote: 'Powered by Clean Room LLC (dba Vertex Connect)',
     confidential: 'Confidential. Prepared for the named client only.',
     summary: '1. Executive Summary',
     findings: '2. Operational Diagnostics: How Things Work Today',
@@ -98,7 +97,6 @@ const COPY = {
     date: 'التاريخ',
     auditFee: 'رسوم التدقيق',
     signatory: 'Halla AI',
-    signatoryNote: 'بدعم من Clean Room LLC · Vertex Connect',
     confidential: 'سري. أُعدّ للعميل المذكور فقط.',
     summary: '١. الملخص التنفيذي',
     findings: '٢. التشخيص التشغيلي: كيف تسير الأمور اليوم',
@@ -182,7 +180,6 @@ export async function renderReportPdf(report: AuditReport, env: NodeJS.ProcessEn
   doc.font(regular).fontSize(9).fillColor('#B9B4A6').text(vis(t.preparedBy.toUpperCase()), LEFT, 702, opts());
   doc.font(bold).fontSize(14).fillColor('#FFFFFF').text(vis(t.signatory), LEFT, 716, opts());
   doc.font(regular).fontSize(9.5).fillColor('#B9B4A6').text(vis('www.hallaai.com · hello@hallaai.com'), LEFT, 735, opts());
-  doc.font(regular).fontSize(9.5).fillColor('#B9B4A6').text(vis(t.signatoryNote), LEFT, 749, opts());
   doc.font(regular).fontSize(8).fillColor('#8d8a80').text(vis(t.confidential), LEFT, 790, opts());
 
   // ---------- Content ----------
