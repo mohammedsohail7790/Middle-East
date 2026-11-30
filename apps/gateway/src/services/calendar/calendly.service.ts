@@ -9,6 +9,7 @@ import { signOAuthState } from './oauth-state.js';
 import { pool } from '../db/pool.js';
 import { getCalendlyRedirectUri, getCalendlyWebhookBaseUrl } from '../env.js';
 import { logger } from '../logger.js';
+import { decryptCalendarTokenOrEmpty, encryptCalendarToken } from './google-token-crypto.js';
 
 const CALENDLY_BASE_URL = 'https://api.calendly.com';
 
@@ -208,7 +209,8 @@ export class CalendlyService {
     const metadata = {
       organizationUri: user.current_organization,
       userUri: user.uri,
-      refreshToken: tokenData.refresh_token || null,
+      // Stored encrypted like the column; read back through decryptCalendarTokenOrEmpty.
+      refreshToken: encryptCalendarToken(tokenData.refresh_token),
     };
 
     const conn = await pool.query(
@@ -228,8 +230,8 @@ export class CalendlyService {
       [
         tenantId,
         user.email,
-        token,
-        tokenData.refresh_token || null,
+        encryptCalendarToken(token),
+        encryptCalendarToken(tokenData.refresh_token),
         expiresAt,
         JSON.stringify(metadata),
       ]
@@ -343,9 +345,10 @@ export class CalendlyService {
       tenantId: row.tenant_id,
       organizationUri: meta.organizationUri || '',
       userUri: meta.userUri || '',
-      accessToken: row.access_token,
+      accessToken: decryptCalendarTokenOrEmpty(row.access_token),
       email: row.email,
-      refreshToken: row.refresh_token || meta.refreshToken || null,
+      refreshToken:
+        decryptCalendarTokenOrEmpty(row.refresh_token) || decryptCalendarTokenOrEmpty(meta.refreshToken) || null,
       expiresAt: row.expires_at ? new Date(row.expires_at) : null,
     };
     return this.refreshIfExpiring(conn);
@@ -363,7 +366,7 @@ export class CalendlyService {
         `UPDATE public.calendar_connections
          SET access_token = $1, refresh_token = $2, expires_at = $3, updated_at = NOW()
          WHERE id = $4`,
-        [t.access_token, refreshToken, expiresAt, conn.id]
+        [encryptCalendarToken(t.access_token), encryptCalendarToken(refreshToken), expiresAt, conn.id]
       );
       return { ...conn, accessToken: t.access_token, refreshToken, expiresAt };
     } catch (err) {

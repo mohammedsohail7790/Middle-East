@@ -1,4 +1,8 @@
+import { randomBytes } from 'node:crypto';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+
+// Tokens are stored encrypted, so saving a refreshed token needs the key.
+process.env.INTEGRATION_CREDENTIALS_KEY = randomBytes(32).toString('base64');
 
 const fetchMock = vi.fn();
 vi.mock('node-fetch', () => ({ default: (...a: unknown[]) => fetchMock(...a) }));
