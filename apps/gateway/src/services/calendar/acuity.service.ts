@@ -9,6 +9,7 @@ import { signOAuthState } from './oauth-state.js';
 import { pool } from '../db/pool.js';
 import { getAcuityRedirectUri } from '../env.js';
 import { logger } from '../logger.js';
+import { decryptCalendarTokenOrEmpty, encryptCalendarToken } from './google-token-crypto.js';
 
 const ACUITY_BASE_URL = 'https://acuityscheduling.com/api/v1';
 const ACUITY_TOKEN_URL = 'https://acuityscheduling.com/oauth2/token';
@@ -125,7 +126,7 @@ function mapConnectionRow(row: any): AcuityConnection {
     id: row.id,
     tenantId: row.tenant_id,
     userId: String(meta.userId || ''),
-    accessToken: row.access_token || '',
+    accessToken: decryptCalendarTokenOrEmpty(row.access_token),
     email: row.email,
     calendarName: meta.calendarName || 'Acuity Calendar',
     authMode: meta.authMode === 'oauth' ? 'oauth' : 'basic',
@@ -190,7 +191,7 @@ export class AcuityService {
       [
         tenantId,
         email,
-        token,
+        encryptCalendarToken(token),
         new Date('2099-01-01'),
         JSON.stringify({
           userId,
@@ -243,7 +244,7 @@ export class AcuityService {
       [
         tenantId,
         email,
-        apiKey,
+        encryptCalendarToken(apiKey),
         new Date('2099-01-01'),
         JSON.stringify({
           userId,

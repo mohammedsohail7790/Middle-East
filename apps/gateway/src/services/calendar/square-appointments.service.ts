@@ -8,6 +8,7 @@ import { signOAuthState } from './oauth-state.js';
 import { pool } from '../db/pool.js';
 import { getSquareRedirectUri } from '../env.js';
 import { logger } from '../logger.js';
+import { decryptCalendarTokenOrEmpty, encryptCalendarToken } from './google-token-crypto.js';
 
 const SQUARE_API_BASE = 'https://connect.squareup.com/v2';
 const SQUARE_TOKEN_URL = 'https://connect.squareup.com/oauth2/token';
@@ -34,8 +35,8 @@ function mapConnectionRow(row: any): SquareConnection {
   return {
     id: row.id,
     tenantId: row.tenant_id,
-    accessToken: row.access_token || '',
-    refreshToken: row.refresh_token || '',
+    accessToken: decryptCalendarTokenOrEmpty(row.access_token),
+    refreshToken: decryptCalendarTokenOrEmpty(row.refresh_token),
     email: row.email || '',
     calendarName: meta.calendarName || 'Square Appointments',
     locationId: meta.locationId || '',
@@ -159,8 +160,8 @@ export class SquareAppointmentsService {
       [
         tenantId,
         email,
-        token,
-        tokenData.refresh_token || null,
+        encryptCalendarToken(token),
+        encryptCalendarToken(tokenData.refresh_token),
         expiresAt,
         JSON.stringify({
           locationId,

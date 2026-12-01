@@ -10,6 +10,7 @@ import { ConfidentialClientApplication } from '@azure/msal-node';
 import { Client } from '@microsoft/microsoft-graph-client';
 import { getOutlookCalendarRedirectUri } from '../env.js';
 import { mapOutlookCalendarConnectionRow } from './calendar-connection-map.js';
+import { encryptCalendarToken } from './google-token-crypto.js';
 
 const MS_CLIENT_ID = process.env.MS_CLIENT_ID || '';
 const MS_CLIENT_SECRET = process.env.MS_CLIENT_SECRET || '';
@@ -129,7 +130,7 @@ export class OutlookCalendarService {
          status = 'active',
          updated_at = NOW()
        RETURNING id, tenant_id, provider, email, access_token, refresh_token, expires_at, status`,
-      [tenantId, email, result.accessToken, refreshToken, expiresAt]
+      [tenantId, email, encryptCalendarToken(result.accessToken), encryptCalendarToken(refreshToken), expiresAt]
     );
 
     return mapOutlookCalendarConnectionRow(connResult.rows[0] as Record<string, unknown>);
@@ -172,7 +173,7 @@ export class OutlookCalendarService {
       `UPDATE public.calendar_connections
        SET access_token = $1, expires_at = $2, updated_at = NOW()
        WHERE id = $3`,
-      [result.accessToken, newExpires, conn.id]
+      [encryptCalendarToken(result.accessToken), newExpires, conn.id]
     );
 
     return result.accessToken;

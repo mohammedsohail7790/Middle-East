@@ -43,3 +43,10 @@ export function decryptGoogleTokenOrEmpty(stored: string | null | undefined): st
     return '';
   }
 }
+
+/**
+ * The same encryption is used for every calendar provider (Google, Outlook, Calendly, Square, Acuity).
+ * These names say what they do for the non-Google providers; the behaviour is identical.
+ */
+export const encryptCalendarToken = encryptGoogleToken;
+export const decryptCalendarTokenOrEmpty = decryptGoogleTokenOrEmpty;
