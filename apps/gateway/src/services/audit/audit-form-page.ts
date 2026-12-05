@@ -64,6 +64,7 @@ export function renderAuditPages(): string {
     <div class="card" style="padding:40px">
       <div id="auditLinkNote" role="status" style="font-size:0.9rem;margin-bottom:16px"></div>
       <p style="font-size:0.875rem;margin-bottom:8px">${bi('Answer what you can and leave the rest blank; "not sure" is a fine answer. Please do not type passwords, card numbers or ID numbers. We treat everything you send as confidential. If you would like an NDA signed before you send it, write to hello@hallaai.com first.')}</p>
+      <p style="font-size:0.875rem;margin-bottom:8px">${bi('After you send your answers, we conduct the audit. If we need more detail to complete it, we will ask you for a short virtual meeting. You do not need to prepare anything.')}</p>
       <form id="auditForm" onsubmit="return false" novalidate style="display:grid;gap:22px">
         <p style="font-size:0.85rem;margin:0"><span style="color:var(--red)" aria-hidden="true">*</span> ${bi('Required. Everything else is optional.')}</p>
         ${AUDIT_SECTIONS.map(section).join('\n        ')}

@@ -154,7 +154,7 @@ export function createPublicAuditRouter(): Router {
             para(`Hi ${escapeHtml(p.name || 'there')},`) +
             para(`Thank you for completing the fit check for ${escapeHtml(p.company)}. We would like to proceed with the Opportunity Audit.`) +
             para('The next step is a questionnaire about your business, your current processes and your systems. Your answers are saved on this device as you type, so you can return to it at any time.') +
-            para(`Once you submit it, we will prepare your audit, which takes about one week. We will then send you a payment link for the audit fee${fee ? ` (${escapeHtml(fee)})` : ''}, and you receive the full audit once the payment is made.`) +
+            para(`Once you submit it, we will conduct your audit, which takes about one week. If we need more detail to complete it, we will ask you for a short virtual meeting. We will then send you a payment link for the audit fee${fee ? ` (${escapeHtml(fee)})` : ''}, and you receive the full audit once the payment is made.`) +
             para('If you would like an NDA signed first, please reply to this email.'),
           ctaLabel: 'Open the questionnaire',
           ctaUrl: link,
@@ -325,7 +325,7 @@ export function createPublicAuditRouter(): Router {
           bodyHtml:
             para(`Hi ${escapeHtml(p.name || 'there')},`) +
             para(`Thank you for completing the questionnaire for ${escapeHtml(p.company)}.`) +
-            para('We will now prepare your Opportunity Audit, which takes about one week. When it is ready, we will email you a payment link for the audit fee, and you receive the full audit once the payment is made.'),
+            para('We will now conduct your Opportunity Audit, which takes about one week. If we need more detail to complete it, we will ask you for a short virtual meeting, and we will contact you to arrange it. When it is ready, we will email you a payment link for the audit fee, and you receive the full audit once the payment is made.'),
         });
       } catch (error) {
         logger.error('[Audit] Failed to send the questionnaire confirmation', undefined, error instanceof Error ? error : new Error(String(error)));
