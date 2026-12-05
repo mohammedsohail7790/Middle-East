@@ -454,3 +454,10 @@ html[dir="rtl"] #marketing-spa-root .cx-note{border-radius:10px 0 0 10px}
   html:not([dir="rtl"]) #marketing-spa-root .cx-doc ul{list-style:disc;padding-inline-start:22px}
   html:not([dir="rtl"]) #marketing-spa-root .cx-doc li{padding-inline-start:2px}
 }
+
+/* Receptionist page headline, 20% smaller than the shared hero headline (Hk, 5 Dec 2026). Scoped to this one heading. */
+#marketing-spa-root h1.cx-h1.cx-h1-rx{font-size:clamp(1.76rem,.96rem + 2.88vw,3.36rem)}
+html[dir="rtl"] #marketing-spa-root h1.cx-h1.cx-h1-rx{font-size:clamp(1.76rem,1.04rem + 2.72vw,3.12rem)}
+@media (max-width:640px){
+  #marketing-spa-root h1.cx-h1.cx-h1-rx{font-size:clamp(1.68rem,7.6vw,2.32rem)}
+}
