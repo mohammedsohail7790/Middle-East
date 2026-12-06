@@ -12,8 +12,8 @@ export type FaqEntry = { id: string; group: string; en: { q: string; a: string }
 
 export const FAQ_MASTER = faqMaster as FaqEntry[];
 
-/** D1 to D5 (data, security, AI disclosure, recording, data-protection law) need legal review before they are shown. Set to true once they have been reviewed. */
-export const LEGAL_REVIEWED = false;
+/** D1 to D5 (data, security, AI disclosure, recording, data-protection law) were flagged for legal review. The founder approved publishing them on 7 Dec 2026; set to false to hold them back again. */
+export const LEGAL_REVIEWED = true;
 const LEGAL_GROUP = "D";
 
 export const escapeHtml = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

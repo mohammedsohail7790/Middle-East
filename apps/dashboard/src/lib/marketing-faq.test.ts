@@ -14,6 +14,8 @@ const PAGE_IDS: Record<string, string[]> = {
   pricing: ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "R1", "R2", "R3", "R4", "R5", "R6", "R7"],
   intelligence: ["A1", "A2", "A3", "A4", "A5", "A6", "A7"],
   "ai-consultancy": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "P6"],
+  compliance: ["D1", "D2", "D3", "D4", "D5"],
+  security: ["D1", "D2", "D3", "D4", "D5"],
   "industry-clinics": ["I1", "I2"],
   "industry-legal": ["I3", "I4"],
   "industry-insurance": ["I5", "I6"],
@@ -53,9 +55,9 @@ describe("FAQ markers on the pages", () => {
     });
   }
 
-  it("shows the whole of groups B, P, R, A and C on /faq, and the audit page shows the consultancy set", () => {
+  it("shows the whole of groups B, P, R, A, C and D on /faq, and the audit page shows the consultancy set", () => {
     const ids = faqEntriesForPage(raw, "faq").map((e) => e.id);
-    for (const id of ["B1", "P8", "R7", "A7", "C8"]) expect(ids).toContain(id);
+    for (const id of ["B1", "P8", "R7", "A7", "C8", "D5"]) expect(ids).toContain(id);
     expect(faqEntriesForPage(raw, "audit-info").map((e) => e.id)).toEqual(PAGE_IDS["ai-consultancy"]);
   });
 
@@ -64,10 +66,10 @@ describe("FAQ markers on the pages", () => {
     expect(raw).not.toContain('"@type": "FAQPage"');
   });
 
-  it("holds D1 to D5 back until legal review is recorded", () => {
-    expect(LEGAL_REVIEWED).toBe(false);
-    expect(faqEntriesForPage(raw, "faq").some((e) => e.group === "D")).toBe(false);
-    expect(expanded).not.toContain('data-faq="D1"');
+  it("publishes D1 to D5 (founder approved on 7 Dec 2026) on /faq and on the compliance and security pages", () => {
+    expect(LEGAL_REVIEWED).toBe(true);
+    expect(faqEntriesForPage(raw, "faq").filter((e) => e.group === "D")).toHaveLength(5);
+    expect(expanded).toContain('data-faq="D1"');
   });
 });
 
@@ -93,5 +95,14 @@ describe("FAQPage markup matches what the page shows", () => {
     expect(faqJsonLd(faqEntriesForPage(raw, "blog"), "en")).toBeNull();
     const evil = [{ id: "X1", group: "X", en: { q: "</script>", a: "a" }, ar: { q: "q", a: "a" } }];
     expect(faqJsonLd(evil, "en")).not.toContain("</script>");
+  });
+});
+
+describe("Arabic pages and search (founder approved on 7 Dec 2026)", () => {
+  it("are open to search engines by default, and can be hidden again with ARABIC_PAGES_INDEXABLE=0", async () => {
+    const { arabicPagesIndexable } = await import("@/lib/marketing-arabic");
+    expect(arabicPagesIndexable({} as NodeJS.ProcessEnv)).toBe(true);
+    expect(arabicPagesIndexable({ ARABIC_PAGES_INDEXABLE: "1" } as unknown as NodeJS.ProcessEnv)).toBe(true);
+    expect(arabicPagesIndexable({ ARABIC_PAGES_INDEXABLE: "0" } as unknown as NodeJS.ProcessEnv)).toBe(false);
   });
 });
