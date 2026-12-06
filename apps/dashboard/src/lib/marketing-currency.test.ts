@@ -46,4 +46,11 @@ describe("prices in the page source (what search engines and AI crawlers read)",
     expect(body).toMatch(/id="ruby-calliq-cost" data-live-price="">AED 1,050</);
     expect(body).toContain("var PLAN={AED:{base:550,over:0.40}");
   });
+
+  it("says Ruby costs 2-3x more, which the comparison table supports (founder decision, 7 Dec 2026)", () => {
+    const t = text(extractPageHtml(body, "vs-ruby"));
+    expect(t).toContain("Significantly more expensive (2-3x higher)");
+    expect(t).toContain("willing to pay 2–3x more for it");
+    expect(t).not.toMatch(/3[-–]5x|3 إلى 5 أضعاف/);
+  });
 });
