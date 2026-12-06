@@ -64,7 +64,7 @@ describe("Arabic page metadata", () => {
     expect(m.robots).toEqual({ index: false, follow: true });
     expect(m.alternates?.languages).toBeUndefined();
     expect(m.alternates?.canonical).toBe("/ar/faq");
-    expect(m.title).toEqual({ absolute: "الأسئلة الشائعة | Halla AI" });
+    expect(m.title).toEqual({ absolute: "الأسئلة الشائعة | HallaAI" });
   });
 
   it("opens them to search, with links between the two languages, when switched on", () => {
@@ -113,7 +113,7 @@ describe("sitemap", () => {
     const entries = sitemapEntries(body, true);
     // The English-only article keeps its English entry and gets no Arabic one.
     expect(entries.map((e) => e.path)).toEqual(["/pricing", "/ar/pricing", "/faq", "/ar/faq", "/blog/per-minute-pricing"]);
-    expect(entries[1].languages).toEqual({ en: "/pricing", ar: "/ar/pricing" });
+    expect(entries[1].languages).toEqual({ en: "/pricing", ar: "/ar/pricing", "x-default": "/pricing" });
   });
 });
 

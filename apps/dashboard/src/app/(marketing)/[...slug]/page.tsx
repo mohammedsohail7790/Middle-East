@@ -5,8 +5,10 @@ import { join } from "path";
 import MarketingSPA from "@/components/marketing/MarketingSPA";
 import { isKnownMarketingPath, plainAppPath, resolveMarketingPage, splitLocale } from "@/lib/marketing-routes";
 import { localizedMarketingMetadata } from "@/lib/marketing-metadata";
+import { PAGE_META } from "@/lib/marketing-page-meta";
 import { extractPageHtml } from "@/lib/marketing-ssr";
 import { expandFaqMarkers, faqEntriesForPage, faqJsonLd } from "@/lib/marketing-faq";
+import { linkifySource, pageJsonLd } from "@/lib/marketing-seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -31,6 +33,8 @@ function getMarketingBodyHtml(): string {
   }
 }
 
+const descriptionFor = (pageId: string): string => PAGE_META[pageId]?.[1] ?? "";
+
 /** Catch-all for marketing SPA routes (/pricing, /faq, /industries/…, etc.). */
 export default async function MarketingCatchAllPage({
   params,
@@ -48,9 +52,12 @@ export default async function MarketingCatchAllPage({
   const { lang, explicit } = splitLocale(path);
   // FAQPage data for exactly the questions this page shows, in the page's language (English unless the address is /ar/...).
   const faqLd = faqJsonLd(faqEntriesForPage(bodyHtml, pageId), lang);
-  const expanded = expandFaqMarkers(bodyHtml);
+  const expanded = linkifySource(expandFaqMarkers(bodyHtml), lang);
   return (
     <>
+      {pageJsonLd(pageId, lang, descriptionFor(pageId)).map((json, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />
+      ))}
       {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqLd }} />}
       <MarketingSPA bodyHtml={expanded} initialPage={pageId} initialLang={explicit ? lang : undefined} ssrHtml={extractPageHtml(expanded, pageId)} />
     </>

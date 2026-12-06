@@ -18,7 +18,7 @@ describe("home page copy (Hk's review, 17 Nov 2026)", () => {
 
   it("the label reads 'Who is it for', never 'Who it is for'", () => {
     expect(html).not.toMatch(/Who it is for/i);
-    expect(html.match(/<span class="lang-en">(07 · )?Who is it for<\/span>/g)?.length).toBe(6);
+    expect(html.match(/<span class="lang-en">(07 · )?Who is it for<\/span>/g)?.length).toBe(7); // six on the hub and receptionist pages, plus the H2 on the industries index
   });
 
   it("the section label says 'three ways to start'", () => {

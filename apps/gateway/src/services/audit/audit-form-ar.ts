@@ -5,8 +5,8 @@
 export const AUDIT_AR: Record<string, string> = {
   'After you send your answers, we conduct the audit. If we need more detail to complete it, we will ask you for a short virtual meeting. You do not need to prepare anything.':
     'بعد إرسال إجاباتك نجري التدقيق. وإذا احتجنا إلى تفاصيل أكثر لإكماله، فسنطلب منك اجتماعاً افتراضياً قصيراً. لا تحتاج إلى أي تحضير.',
-  'Halla AI Consultancy':
-    'استشارات Halla AI',
+  'HallaAI Consultancy':
+    'استشارات HallaAI',
   'Opportunity Audit questionnaire':
     'استبيان تدقيق الفرص',
   'Send my answers →':

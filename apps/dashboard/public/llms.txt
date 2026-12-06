@@ -1,0 +1,28 @@
+# HallaAI
+
+> HallaAI is an AI systems and implementation company for businesses in the GCC and wider Middle East, based in North Carolina, USA. It offers an Arabic and English AI receptionist, AI business automation and AI consultancy. It is operated by Vertex Connect, a trading name of Clean Room LLC.
+
+## Key facts
+
+- Languages: English and Arabic. The AI Receptionist also handles Urdu, French, Mandarin, Russian and Farsi.
+- Prices are in AED, excluding VAT.
+- AI Receptionist: from AED 150 per month, 14-day free trial with no credit card.
+- AI Business Automation: AED 5,000 for ready-made builds (about 10 days). Custom builds AED 8,000 to AED 60,000 (2 to 6 weeks).
+- Opportunity Audit: AED 5,000, delivered within 1 week, credited toward a consultancy build.
+- No refunds on any service.
+- Support: live chat 9am to 5pm UAE time, Monday to Friday. Email hello@hallaai.com.
+
+## Services
+
+- [AI Receptionist](https://www.hallaai.com/home): 24/7 calls and WhatsApp in Arabic and English
+- [AI Business Automation](https://www.hallaai.com/automation): workflows connecting CRM, calendar and invoicing
+- [AI Consultancy](https://www.hallaai.com/ai-consultancy): fixed-price Opportunity Audit and roadmap
+
+## Reference
+
+- [Pricing](https://www.hallaai.com/pricing)
+- [FAQ](https://www.hallaai.com/faq)
+- [Compliance and call recording](https://www.hallaai.com/compliance)
+- [Security](https://www.hallaai.com/security)
+- [About](https://www.hallaai.com/about)
+- [Contact](https://www.hallaai.com/contact)

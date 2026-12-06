@@ -4,7 +4,7 @@ import { SystemStatus } from "@/components/status/SystemStatus";
 
 export const metadata: Metadata = {
   title: "System status",
-  description: "Is Halla AI answering calls and messages right now? A live check of the gateway, the database and the website.",
+  description: "Is HallaAI answering calls and messages right now? A live check of the gateway, the database and the website.",
 };
 
 export default function StatusPage() {

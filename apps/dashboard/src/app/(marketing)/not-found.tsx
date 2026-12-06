@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-/** Shown for any marketing address that is not a page. Styled like the Halla AI site, with a way back. */
+/** Shown for any marketing address that is not a page. Styled like the HallaAI site, with a way back. */
 export default function NotFound() {
   return (
     <div
@@ -17,7 +17,7 @@ export default function NotFound() {
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo-halla-light.png" alt="Halla AI" width={137} height={75} style={{ height: 56, width: "auto", marginBottom: "2rem" }} />
+      <img src="/logo-halla-light.png" alt="HallaAI" width={137} height={75} style={{ height: 56, width: "auto", marginBottom: "2rem" }} />
       <p style={{ margin: 0, fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#7A5A1E" }}>Error 404</p>
       <h1 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: "2.5rem", fontWeight: 600, margin: "0.5rem 0 0.75rem", color: "#121417" }}>
         We couldn&apos;t find that page
