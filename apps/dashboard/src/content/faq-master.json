@@ -1,0 +1,674 @@
+[
+ {
+  "id": "B1",
+  "group": "B",
+  "en": {
+   "q": "What is HallaAI?",
+   "a": "HallaAI is an end-to-end AI systems and implementation company for businesses in the Middle East. It offers three services: AI Consultancy (a fixed-price audit and roadmap), AI Business Automation (workflows that connect your CRM, scheduling and invoicing) and the AI Receptionist (a 24/7 voice and WhatsApp agent in Arabic and English). One team delivers all three."
+  },
+  "ar": {
+   "q": "ما هي هالا AI؟",
+   "a": "هالا AI شركة متكاملة لأنظمة الذكاء الاصطناعي وتنفيذها لأعمال الشرق الأوسط. تقدّم ثلاث خدمات: الاستشارات في الذكاء الاصطناعي (تدقيق وخارطة طريق بسعر ثابت)، وأتمتة الأعمال بالذكاء الاصطناعي (مسارات عمل تربط نظام إدارة العملاء والمواعيد والفواتير)، والموظف الافتراضي بالذكاء الاصطناعي (وكيل صوتي وعبر واتساب يعمل على مدار الساعة بالعربية والإنجليزية). يقدّمها كلها فريق واحد."
+  }
+ },
+ {
+  "id": "B2",
+  "group": "B",
+  "en": {
+   "q": "Where is HallaAI based, and who runs it?",
+   "a": "HallaAI is based in North Carolina, USA, and serves businesses across the GCC and the wider Middle East. It is operated by Vertex Connect, a trading name of Clean Room LLC, a North Carolina company. Live chat support runs 9am to 5pm UAE time, Monday to Friday, and email is answered 24/7."
+  },
+  "ar": {
+   "q": "أين مقر هالا AI، ومن يديرها؟",
+   "a": "مقر هالا AI في ولاية كارولاينا الشمالية بالولايات المتحدة، وتخدم الشركات في دول الخليج والشرق الأوسط عموماً. تُدار عبر Vertex Connect، وهو اسم تجاري لشركة Clean Room LLC، وهي شركة مسجّلة في ولاية كارولاينا الشمالية. يعمل فريق الدردشة المباشرة من التاسعة صباحاً حتى الخامسة مساءً بتوقيت الإمارات، من الاثنين إلى الجمعة، ويُردّ على البريد الإلكتروني على مدار الساعة."
+  }
+ },
+ {
+  "id": "B3",
+  "group": "B",
+  "en": {
+   "q": "Who is HallaAI for?",
+   "a": "Owner-led businesses in the GCC with roughly AED 5M to 50M in annual revenue and 10 to 50 staff, where repeated manual work or missed calls cost real money. The AI Receptionist is also built for clinics, law and business-setup firms, insurance and mortgage brokers, real estate brokerages, schools, hotels and restaurants, and car dealers, rental companies and service centres."
+  },
+  "ar": {
+   "q": "لمن تناسب خدمات هالا AI؟",
+   "a": "للشركات التي يملكها ويديرها أصحابها في الخليج، بإيرادات سنوية تقارب 5 إلى 50 مليون درهم وعدد موظفين بين 10 و50، حيث تكلّف المكالمات الفائتة أو العمل اليدوي المتكرر مالاً حقيقياً. كما صُمّم الموظف الافتراضي للعيادات، ومكاتب المحاماة وتأسيس الشركات، ووسطاء التأمين والتمويل العقاري، والوكالات العقارية، والمدارس، والفنادق والمطاعم، ووكلاء السيارات وشركات التأجير ومراكز الصيانة."
+  }
+ },
+ {
+  "id": "B4",
+  "group": "B",
+  "en": {
+   "q": "Which HallaAI service should I start with?",
+   "a": "Start with the problem that costs you most. If you miss calls and messages, start with the AI Receptionist and its 14-day free trial. If your team repeats manual work across tools, start with AI Business Automation. If you are not sure what to automate, start with AI Consultancy: a 3-minute fit check, then a fixed-price Opportunity Audit."
+  },
+  "ar": {
+   "q": "بأي خدمة من هالا AI أبدأ؟",
+   "a": "ابدأ بالمشكلة الأكثر كلفة عليك. إن كنت تخسر مكالمات ورسائل، فابدأ بالموظف الافتراضي بالذكاء الاصطناعي وتجربته المجانية لمدة 14 يوماً. وإن كان فريقك يكرّر عملاً يدوياً بين الأدوات، فابدأ بأتمتة الأعمال. وإن لم تكن متأكداً مما يستحق الأتمتة، فابدأ بالاستشارات: فحص ملاءمة من 3 دقائق، ثم تدقيق الفرص بسعر ثابت."
+  }
+ },
+ {
+  "id": "B5",
+  "group": "B",
+  "en": {
+   "q": "What is the difference between AI Automation and AI Consultancy?",
+   "a": "AI Business Automation builds one specific workflow, typically for AED 5,000 in about 10 days when it is around 80% ready-made. AI Consultancy begins with an Opportunity Audit (AED 5,000, delivered within 1 week) that ranks every opportunity in your business, then prices larger custom builds from AED 8,000 to AED 60,000 over 2 to 6 weeks."
+  },
+  "ar": {
+   "q": "ما الفرق بين الأتمتة والاستشارات؟",
+   "a": "أتمتة الأعمال تبني مسار عمل واحداً محدداً، عادةً بسعر 5,000 درهم خلال نحو 10 أيام عندما يكون جاهزاً بنسبة 80% تقريباً. أما الاستشارات فتبدأ بتدقيق الفرص (5,000 درهم، يُسلَّم خلال أسبوع) الذي يرتّب كل الفرص في شركتك، ثم تُسعَّر المشاريع المخصصة الأكبر من 8,000 إلى 60,000 درهم خلال 2 إلى 6 أسابيع."
+  }
+ },
+ {
+  "id": "B6",
+  "group": "B",
+  "en": {
+   "q": "Which languages and countries does HallaAI support?",
+   "a": "The AI Receptionist answers in English, Arabic (Saudi dialect as standard, with Gulf, Levantine and Egyptian dialects where available), Urdu, French, Mandarin, Russian and Farsi, and detects the caller's language automatically. Every system, workflow and document HallaAI delivers works in Arabic and English. HallaAI serves the GCC (UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain) and the wider Middle East."
+  },
+  "ar": {
+   "q": "ما اللغات والدول التي تدعمها هالا AI؟",
+   "a": "يرد الموظف الافتراضي بالإنجليزية والعربية (اللهجة السعودية أساساً، واللهجات الخليجية والشامية والمصرية حيثما توفرت) والأردية والفرنسية والماندرين والروسية والفارسية، ويتعرّف على لغة المتصل تلقائياً. وكل نظام أو مسار عمل أو مستند تسلّمه هالا AI يعمل بالعربية والإنجليزية. تخدم هالا AI دول الخليج (الإمارات والسعودية وقطر والكويت وعُمان والبحرين) والشرق الأوسط عموماً."
+  }
+ },
+ {
+  "id": "B7",
+  "group": "B",
+  "en": {
+   "q": "How quickly does HallaAI reply?",
+   "a": "Messages sent through the Contact page are answered within 1 business day. After you submit the 3-minute fit check, HallaAI replies by email within 3 business days. Live chat is staffed 9am to 5pm UAE time, Monday to Friday, and you can email hello@hallaai.com at any time."
+  },
+  "ar": {
+   "q": "ما سرعة ردّ هالا AI؟",
+   "a": "تُجاب الرسائل المرسلة عبر صفحة التواصل خلال يوم عمل واحد. وبعد إرسال فحص الملاءمة، نردّ عليك بالبريد الإلكتروني خلال 3 أيام عمل. الدردشة المباشرة متاحة من 9 صباحاً حتى 5 مساءً بتوقيت الإمارات من الاثنين إلى الجمعة، ويمكنك مراسلة hello@hallaai.com في أي وقت."
+  }
+ },
+ {
+  "id": "P1",
+  "group": "P",
+  "en": {
+   "q": "How much does the HallaAI AI Receptionist cost?",
+   "a": "Plans are priced in AED, excluding VAT: Essential AED 150 per month for 250 minutes, Professional AED 550 per month for 750 minutes, and Enterprise AED 1,850 per month for 4,000 minutes. Extra minutes cost AED 0.40 each on every plan. Annual billing saves 20%. The WhatsApp add-on is AED 150 per month."
+  },
+  "ar": {
+   "q": "كم تبلغ تكلفة الموظف الافتراضي من هالا AI؟",
+   "a": "الباقات بالدرهم الإماراتي ودون ضريبة القيمة المضافة: «الأساسية» 150 درهماً شهرياً لـ250 دقيقة، و«الاحترافية» 550 درهماً شهرياً لـ750 دقيقة، و«المؤسسات» 1,850 درهماً شهرياً لـ4,000 دقيقة. وتبلغ تكلفة الدقيقة الإضافية 0.40 درهم في كل الباقات. الاشتراك السنوي يوفّر 20%، وإضافة واتساب بـ150 درهماً شهرياً."
+  }
+ },
+ {
+  "id": "P2",
+  "group": "P",
+  "en": {
+   "q": "Does the AI Receptionist have a free trial?",
+   "a": "Yes. HallaAI offers a 14-day free trial of the AI Receptionist with every feature unlocked and no credit card required. Because no card is taken, nothing is charged if you decide not to continue."
+  },
+  "ar": {
+   "q": "هل توجد تجربة مجانية للموظف الافتراضي؟",
+   "a": "نعم. تقدّم هالا AI تجربة مجانية لمدة 14 يوماً مع تفعيل جميع الميزات ودون بطاقة ائتمانية. وبما أننا لا نأخذ بطاقتك، فلا يُخصم منك أي مبلغ إن قرّرت عدم المتابعة."
+  }
+ },
+ {
+  "id": "P3",
+  "group": "P",
+  "en": {
+   "q": "Is there a setup fee?",
+   "a": "No. Setup is free, and most businesses go live in under 15 minutes by forwarding their existing number to the AI Receptionist."
+  },
+  "ar": {
+   "q": "هل توجد رسوم إعداد؟",
+   "a": "لا. الإعداد مجاني، وتبدأ معظم الشركات العمل خلال أقل من 15 دقيقة بتحويل رقمها الحالي إلى الموظف الافتراضي."
+  }
+ },
+ {
+  "id": "P4",
+  "group": "P",
+  "en": {
+   "q": "Do I pay for spam calls?",
+   "a": "No. The AI Receptionist detects and drops spam and robocalls within seconds, and they are never charged to you."
+  },
+  "ar": {
+   "q": "هل أدفع مقابل المكالمات المزعجة؟",
+   "a": "لا. يكتشف الموظف الافتراضي المكالمات المزعجة والآلية خلال ثوانٍ ويُنهيها، ولا تُحتسب عليك أبداً."
+  }
+ },
+ {
+  "id": "P5",
+  "group": "P",
+  "en": {
+   "q": "What happens if I use more minutes than my plan includes?",
+   "a": "Extra minutes cost AED 0.40 each on every plan. Spam calls never count toward your minutes."
+  },
+  "ar": {
+   "q": "ماذا يحدث إذا تجاوزت دقائق باقتي؟",
+   "a": "تبلغ تكلفة الدقيقة الإضافية 0.40 درهم في كل الباقات. ولا تدخل المكالمات المزعجة في دقائقك."
+  }
+ },
+ {
+  "id": "P6",
+  "group": "P",
+  "en": {
+   "q": "Does HallaAI offer refunds?",
+   "a": "No. HallaAI does not offer refunds on any service. To help you decide before paying, the AI Receptionist includes a 14-day free trial without a credit card, and AI Consultancy starts with a free 3-minute fit check that tells both sides whether an audit makes sense."
+  },
+  "ar": {
+   "q": "هل تقدّم هالا AI استرداداً للمبالغ؟",
+   "a": "لا. لا تقدّم هالا AI استرداداً على أي خدمة. ولتساعدك على القرار قبل الدفع، يتضمن الموظف الافتراضي تجربة مجانية لمدة 14 يوماً دون بطاقة ائتمانية، وتبدأ الاستشارات بفحص ملاءمة مجاني من 3 دقائق يوضّح للطرفين ما إذا كان التدقيق مناسباً لك."
+  }
+ },
+ {
+  "id": "P7",
+  "group": "P",
+  "en": {
+   "q": "Can I cancel anytime?",
+   "a": "Yes. You can cancel at any time with no notice period, and your plan will not renew. Periods already paid are not refunded."
+  },
+  "ar": {
+   "q": "هل يمكنني الإلغاء في أي وقت؟",
+   "a": "نعم. يمكنك الإلغاء في أي وقت دون فترة إشعار، فلا تتجدّد باقتك. ولا تُسترد الفترات المدفوعة مسبقاً."
+  }
+ },
+ {
+  "id": "P8",
+  "group": "P",
+  "en": {
+   "q": "Do HallaAI prices include VAT?",
+   "a": "No. Prices are shown in AED excluding VAT, and VAT is added at checkout according to your country. Clients outside the UAE can be quoted in their local currency."
+  },
+  "ar": {
+   "q": "هل أسعار هالا AI شاملة ضريبة القيمة المضافة؟",
+   "a": "لا. الأسعار بالدرهم دون ضريبة القيمة المضافة، وتُضاف الضريبة عند الدفع بحسب بلدك. ويمكن تسعير العملاء خارج الإمارات بعملتهم المحلية."
+  }
+ },
+ {
+  "id": "R1",
+  "group": "R",
+  "en": {
+   "q": "What does the HallaAI AI Receptionist do?",
+   "a": "It answers inbound calls and WhatsApp messages 24/7 in Arabic and English, answers routine questions, qualifies leads, and books, reschedules or cancels appointments in Google Calendar, Outlook or Calendly. Every call is summarised and sent to you by email. WhatsApp is currently an early-access add-on."
+  },
+  "ar": {
+   "q": "ماذا يفعل الموظف الافتراضي من هالا AI؟",
+   "a": "يرد على المكالمات الواردة ورسائل واتساب على مدار الساعة بالعربية والإنجليزية، ويجيب عن الأسئلة الروتينية، ويؤهّل العملاء المحتملين، ويحجز المواعيد ويعيد جدولتها ويلغيها في تقويم جوجل أو Outlook أو Calendly. وتصلك ملخصات كل مكالمة بالبريد الإلكتروني. واتساب حالياً إضافة في مرحلة الوصول المبكر."
+  }
+ },
+ {
+  "id": "R2",
+  "group": "R",
+  "en": {
+   "q": "Does HallaAI use live agents?",
+   "a": "No. Every call is handled entirely by the AI. If a caller needs a person, the AI takes a detailed message and emails it to you immediately."
+  },
+  "ar": {
+   "q": "هل تستخدم هالا AI موظفين مباشرين؟",
+   "a": "لا. يتولى الذكاء الاصطناعي كل مكالمة بالكامل. وإن احتاج المتصل إلى شخص، يدوّن الموظف الافتراضي رسالة مفصّلة ويرسلها إليك بالبريد الإلكتروني فوراً."
+  }
+ },
+ {
+  "id": "R3",
+  "group": "R",
+  "en": {
+   "q": "What happens if the AI cannot help a caller?",
+   "a": "The AI takes a detailed message with the caller's name, number and reason for calling, and emails it to you straight away. For urgent calls, you set the rules that route them to your team or your own phone."
+  },
+  "ar": {
+   "q": "ماذا يحدث إذا لم يستطع الموظف الافتراضي مساعدة المتصل؟",
+   "a": "يدوّن رسالة مفصّلة تتضمن اسم المتصل ورقمه وسبب اتصاله، ويرسلها إليك فوراً بالبريد الإلكتروني. وفي المكالمات العاجلة، تضع أنت القواعد التي توجّهها إلى فريقك أو إلى هاتفك."
+  }
+ },
+ {
+  "id": "R4",
+  "group": "R",
+  "en": {
+   "q": "Can I keep my existing phone number?",
+   "a": "Yes. You can forward calls from your existing number in 5 to 15 minutes on UAE and GCC carriers including e&, du, stc, Mobily, Zain and Ooredoo. You can also port your number (5 to 10 days) or get a new number instantly. Forwarding can be unconditional or only when you miss a call."
+  },
+  "ar": {
+   "q": "هل أستطيع الاحتفاظ برقم هاتفي الحالي؟",
+   "a": "نعم. يمكنك تحويل المكالمات من رقمك الحالي خلال 5 إلى 15 دقيقة لدى شركات الاتصالات في الإمارات والخليج ومنها e& وdu وstc وموبايلي وزين وأوريدو. ويمكنك أيضاً نقل رقمك (من 5 إلى 10 أيام) أو الحصول على رقم جديد فوراً. ويمكن أن يكون التحويل دائماً أو فقط عند عدم ردّك."
+  }
+ },
+ {
+  "id": "R5",
+  "group": "R",
+  "en": {
+   "q": "Does the AI Receptionist work on WhatsApp?",
+   "a": "Yes, as an early-access add-on for AED 150 per month. The AI agent runs on your own WhatsApp Business number: it answers questions, books and reschedules appointments, sends reminders and confirmations, hands over to your team, and saves new contacts to your CRM. Meta's own WhatsApp message fees are billed to you by Meta."
+  },
+  "ar": {
+   "q": "هل يعمل الموظف الافتراضي على واتساب؟",
+   "a": "نعم، كإضافة في مرحلة الوصول المبكر بـ150 درهماً شهرياً. يعمل الوكيل على رقم واتساب للأعمال الخاص بك: يجيب عن الأسئلة، ويحجز المواعيد ويعيد جدولتها، ويرسل التذكيرات والتأكيدات، ويحوّل المحادثة إلى فريقك، ويحفظ جهات الاتصال الجديدة في نظام إدارة العملاء. وتحاسبك Meta مباشرة على رسوم رسائل واتساب الخاصة بها."
+  }
+ },
+ {
+  "id": "R6",
+  "group": "R",
+  "en": {
+   "q": "Which tools does the AI Receptionist connect to?",
+   "a": "Calendly is available on all plans. Google Calendar, Outlook, HubSpot and Salesforce are available on the Professional plan and above, and 5,000+ other apps connect through Zapier, including Pipedrive, Zoho CRM and Slack."
+  },
+  "ar": {
+   "q": "بأي أدوات يتصل الموظف الافتراضي؟",
+   "a": "يتوفر Calendly في جميع الباقات. أما تقويم جوجل وOutlook وHubSpot وSalesforce فمتاحة في الباقة الاحترافية وما فوقها، وتتصل أكثر من 5,000 أداة أخرى عبر Zapier ومنها Pipedrive وZoho CRM وSlack."
+  }
+ },
+ {
+  "id": "R7",
+  "group": "R",
+  "en": {
+   "q": "Does HallaAI record calls?",
+   "a": "Only if you turn it on. Call recording is off by default and opt-in on every plan. When enabled, the AI informs callers and records only with their consent. Recordings are encrypted and deleted automatically after 30 days."
+  },
+  "ar": {
+   "q": "هل تسجّل هالا AI المكالمات؟",
+   "a": "فقط إذا فعّلت ذلك. التسجيل متوقف افتراضياً واختياري في كل الباقات. وعند تفعيله ينبّه الموظف المتصلين ولا يسجّل إلا بموافقتهم. التسجيلات مشفّرة وتُحذف تلقائياً بعد 30 يوماً."
+  }
+ },
+ {
+  "id": "A1",
+  "group": "A",
+  "en": {
+   "q": "What is HallaAI AI Business Automation?",
+   "a": "A custom automation built around one job in your business and connected to the tools you already use. Typical examples are logging every lead into your CRM, invoicing steps, calendar syncing, lead scoring and team notifications."
+  },
+  "ar": {
+   "q": "ما هي أتمتة الأعمال بالذكاء الاصطناعي من هالا AI؟",
+   "a": "أتمتة مخصصة تُبنى حول مهمة واحدة في عملك وتتصل بالأدوات التي تستخدمها بالفعل. ومن أمثلتها تسجيل كل عميل محتمل في نظام إدارة العملاء، وخطوات الفوترة، ومزامنة التقويم، وتقييم العملاء المحتملين، وإشعارات الفريق."
+  }
+ },
+ {
+  "id": "A2",
+  "group": "A",
+  "en": {
+   "q": "How much does an automation cost and how long does it take?",
+   "a": "Smaller automations, about 80% ready-made and 20% customised, cost AED 5,000 fixed and take about 10 days. Larger or fully custom automations start with the Opportunity Audit (AED 5,000, delivered within 1 week) and are priced from AED 8,000. The delivery date goes into the written agreement before any work starts."
+  },
+  "ar": {
+   "q": "كم تكلّف الأتمتة وكم تستغرق؟",
+   "a": "الأتمتة الأصغر، الجاهزة بنحو 80% والمخصّصة بنحو 20%، تكلّف 5,000 درهم بسعر ثابت وتستغرق نحو 10 أيام. أما الأتمتة الأكبر أو المخصصة بالكامل فتبدأ بتدقيق الفرص (5,000 درهم، يُسلَّم خلال أسبوع) وتُسعَّر من 8,000 درهم. يُدرج موعد التسليم في الاتفاق المكتوب قبل بدء أي عمل."
+  }
+ },
+ {
+  "id": "A3",
+  "group": "A",
+  "en": {
+   "q": "What can be automated?",
+   "a": "Any task a person repeats every week is a good candidate: entering leads into a CRM, chasing invoices, syncing calendars, scoring leads and notifying your team. If you are unsure, the audit rates each opportunity for payoff and effort and marks the ones that are not worth building."
+  },
+  "ar": {
+   "q": "ما الذي يمكن أتمتته؟",
+   "a": "أي مهمة يكرّرها شخص ما كل أسبوع مرشحة جيدة: إدخال العملاء المحتملين في نظام إدارة العملاء، ومتابعة الفواتير، ومزامنة التقويمات، وتقييم العملاء المحتملين، وإشعار فريقك. وإن لم تكن متأكداً، فالتدقيق يقيّم كل فرصة من حيث العائد والجهد ويحدّد ما لا يستحق البناء."
+  }
+ },
+ {
+  "id": "A4",
+  "group": "A",
+  "en": {
+   "q": "Which tools does an automation connect to?",
+   "a": "CRMs such as HubSpot, Salesforce, Pipedrive and Zoho, calendars such as Google Calendar, Outlook and Calendly, and 5,000+ other apps through Zapier. If you use something else, HallaAI checks it in the audit before promising anything."
+  },
+  "ar": {
+   "q": "بأي أدوات تتصل الأتمتة؟",
+   "a": "بأنظمة إدارة العملاء مثل HubSpot وSalesforce وPipedrive وZoho، وبالتقاويم مثل تقويم جوجل وOutlook وCalendly، وبأكثر من 5,000 أداة أخرى عبر Zapier. وإن كنت تستخدم أداة أخرى، فتفحصها هالا AI في التدقيق قبل أن تعدك بأي شيء."
+  }
+ },
+ {
+  "id": "A5",
+  "group": "A",
+  "en": {
+   "q": "Can the AI take actions without me knowing?",
+   "a": "No. HallaAI agrees with you before the build what runs on its own, and every automation keeps a log of what it did, so nothing happens silently. You can require your approval on any step."
+  },
+  "ar": {
+   "q": "هل يمكن للذكاء الاصطناعي تنفيذ إجراءات دون علمي؟",
+   "a": "لا. نتفق معك قبل البناء على ما يعمل تلقائياً، وتحتفظ كل أتمتة بسجل لما نفّذته، فلا يحدث شيء بصمت. ويمكنك اشتراط موافقتك على أي خطوة."
+  }
+ },
+ {
+  "id": "A6",
+  "group": "A",
+  "en": {
+   "q": "What if I do not trust what the automation does?",
+   "a": "Tell HallaAI and it will be changed. You can require your approval on any step, and delivery includes 30 days of free bug fixes."
+  },
+  "ar": {
+   "q": "ماذا لو لم أثق بما تفعله الأتمتة؟",
+   "a": "أخبرنا وسنعدّلها. يمكنك اشتراط موافقتك على أي خطوة، ويشمل التسليم 30 يوماً من إصلاح الأخطاء مجاناً."
+  }
+ },
+ {
+  "id": "A7",
+  "group": "A",
+  "en": {
+   "q": "Who owns the automation, and what happens after delivery?",
+   "a": "You own it. The workflow, data, accounts and documentation are handed over in full. Bug fixes are free for the first 30 days. From the second month, monthly support is AED 750 for up to 4 hours or AED 1,000 for up to 6 hours."
+  },
+  "ar": {
+   "q": "من يملك الأتمتة، وماذا يحدث بعد التسليم؟",
+   "a": "أنت تملكها. يُسلَّم لك مسار العمل والبيانات والحسابات والتوثيق كاملة. إصلاح الأخطاء مجاني في أول 30 يوماً. ومن الشهر الثاني، يبلغ الدعم الشهري 750 درهماً لما يصل إلى 4 ساعات أو 1,000 درهم لما يصل إلى 6 ساعات."
+  }
+ },
+ {
+  "id": "C1",
+  "group": "C",
+  "en": {
+   "q": "What is the HallaAI Opportunity Audit?",
+   "a": "A paid, fixed-price audit of how your business runs today. HallaAI finds where AI will save time or win customers and hands you a prioritised roadmap with payoff estimates and a fixed build price for every opportunity."
+  },
+  "ar": {
+   "q": "ما هو تدقيق الفرص من هالا AI؟",
+   "a": "تدقيق مدفوع بسعر ثابت لطريقة عمل شركتك اليوم. نحدّد أين يوفّر الذكاء الاصطناعي الوقت أو يكسب العملاء، ونسلّمك خارطة طريق مرتبة الأولويات مع تقدير للعائد وسعر بناء ثابت لكل فرصة."
+  }
+ },
+ {
+  "id": "C2",
+  "group": "C",
+  "en": {
+   "q": "How does an engagement start?",
+   "a": "You complete a 3-minute fit check. If HallaAI is a good match, you receive a private link to a longer questionnaire about your operations. HallaAI then prepares your audit, and when it is ready you pay the audit fee by card and receive the full audit. The payment link is valid until the date shown in the email."
+  },
+  "ar": {
+   "q": "كيف يبدأ التعاون؟",
+   "a": "تُكمل فحص ملاءمة من 3 دقائق. وإن كنا مناسبين لبعضنا، يصلك رابط خاص لاستبيان أطول عن عملياتك. بعدها نعدّ تدقيقك، وعند جاهزيته تدفع رسوم التدقيق بالبطاقة وتتسلّم التدقيق الكامل. ويبقى رابط الدفع صالحاً حتى التاريخ المذكور في البريد الإلكتروني."
+  }
+ },
+ {
+  "id": "C3",
+  "group": "C",
+  "en": {
+   "q": "What does the audit cost and what do I receive?",
+   "a": "AED 5,000, fixed, delivered within 1 week. It applies to AI Consultancy and to larger automation projects. You receive a prioritised roadmap with a payoff estimate and a fixed build price for every opportunity, valid for 30 days."
+  },
+  "ar": {
+   "q": "كم يكلّف التدقيق، وماذا أتسلّم؟",
+   "a": "5,000 درهم بسعر ثابت، ويُسلَّم خلال أسبوع. ينطبق على الاستشارات وعلى مشاريع الأتمتة الأكبر. تتسلّم خارطة طريق مرتبة الأولويات مع تقدير العائد وسعر بناء ثابت لكل فرصة، وتبقى الأسعار سارية لمدة 30 يوماً."
+  }
+ },
+ {
+  "id": "C4",
+  "group": "C",
+  "en": {
+   "q": "How much does a build cost and how long does it take?",
+   "a": "Builds are priced per item from the roadmap, from AED 8,000 up to AED 60,000 depending on scope, and take 2 to 6 weeks, starting at about 2 weeks. The price and delivery date go into the written agreement before any work starts."
+  },
+  "ar": {
+   "q": "كم يكلّف البناء وكم يستغرق؟",
+   "a": "تُسعَّر المشاريع لكل بند من الخارطة، من 8,000 إلى 60,000 درهم بحسب النطاق، وتستغرق من 2 إلى 6 أسابيع، وتبدأ من نحو أسبوعين. يُدرج السعر وموعد التسليم في الاتفاق المكتوب قبل بدء أي عمل."
+  }
+ },
+ {
+  "id": "C5",
+  "group": "C",
+  "en": {
+   "q": "What if the audit finds nothing worth building?",
+   "a": "HallaAI says so plainly. You spent AED 5,000 to find out, not AED 60,000. The roadmap lists every opportunity and marks the ones that are not viable."
+  },
+  "ar": {
+   "q": "ماذا لو لم يجد التدقيق ما يستحق البناء؟",
+   "a": "نقول لك ذلك بوضوح. دفعت 5,000 درهم لتعرف، لا 60,000 درهم. وتسرد الخارطة كل الفرص وتحدد غير المجدية منها."
+  }
+ },
+ {
+  "id": "C6",
+  "group": "C",
+  "en": {
+   "q": "Do I have to build with HallaAI?",
+   "a": "No. The roadmap is yours. You can take it to another vendor or to your own team."
+  },
+  "ar": {
+   "q": "هل يجب أن أبني مع هالا AI؟",
+   "a": "لا. الخارطة ملكك. يمكنك أخذها إلى مزوّد آخر أو إلى فريقك."
+  }
+ },
+ {
+  "id": "C7",
+  "group": "C",
+  "en": {
+   "q": "Is the audit fee credited toward a build?",
+   "a": "Yes. The audit fee is credited toward the cost of a consultancy build. It cannot be refunded once the audit is delivered."
+  },
+  "ar": {
+   "q": "هل تُحتسب رسوم التدقيق من تكلفة البناء؟",
+   "a": "نعم. تُحتسب رسوم التدقيق من تكلفة مشروع الاستشارات. ولا يمكن استردادها بعد تسليم التدقيق."
+  }
+ },
+ {
+  "id": "C8",
+  "group": "C",
+  "en": {
+   "q": "What do I own, and what happens after the build?",
+   "a": "You own the code, data, accounts and documentation, handed over in full at delivery. Bug fixes are free for 30 days. After that, monthly support is AED 750 for up to 4 hours or AED 1,000 for up to 6 hours. The HallaAI Partner plan, from AED 5,000 per month, covers ongoing improvement and cancels anytime. Team Training is from AED 5,000 per workshop."
+  },
+  "ar": {
+   "q": "ماذا أملك، وماذا يحدث بعد انتهاء البناء؟",
+   "a": "تملك الشيفرة والبيانات والحسابات والتوثيق، وتُسلَّم لك كاملة عند التسليم. إصلاح الأخطاء مجاني لمدة 30 يوماً. وبعدها يبلغ الدعم الشهري 750 درهماً لما يصل إلى 4 ساعات أو 1,000 درهم لما يصل إلى 6 ساعات. وتغطي باقة «شريك هالا AI»، من 5,000 درهم شهرياً، التحسين المستمر ويمكن إلغاؤها في أي وقت. وتبدأ ورش تدريب الفريق من 5,000 درهم للورشة."
+  }
+ },
+ {
+  "id": "D1",
+  "group": "D",
+  "en": {
+   "q": "Where is my data stored?",
+   "a": "By default, HallaAI runs on standard cloud infrastructure and OpenAI outside the region. Where the law requires it, data can be stored in your own country. For example, medical practices in the UAE need their data stored in the UAE, and practices in Saudi Arabia need theirs stored in Saudi Arabia. Other industries generally have no such requirement. When data is stored in your country, every data processing step also runs locally with a local provider."
+  },
+  "ar": {
+   "q": "أين تُحفظ بياناتي؟",
+   "a": "افتراضياً، تعمل هالا AI على بنية سحابية قياسية وOpenAI خارج المنطقة. وحيثما يشترط القانون ذلك، يمكن حفظ البيانات داخل بلدك. فعلى سبيل المثال، تحتاج المنشآت الطبية في الإمارات إلى حفظ بياناتها في الإمارات، وتحتاج المنشآت في السعودية إلى حفظ بياناتها في السعودية. أما القطاعات الأخرى فلا يوجد عادةً شرط مماثل. وعندما تُحفظ البيانات داخل بلدك، تُنفَّذ كل خطوات معالجتها محلياً أيضاً عبر مزوّد محلي."
+  }
+ },
+ {
+  "id": "D2",
+  "group": "D",
+  "en": {
+   "q": "How does HallaAI protect my data?",
+   "a": "Data is encrypted in transit with TLS and at rest. Only authorised team members who need access can reach client data, with strong authentication. Integrations are scoped to the minimum a workflow needs, activity is logged, and if HallaAI confirms an incident affecting your data it notifies you without undue delay."
+  },
+  "ar": {
+   "q": "كيف تحمي هالا AI بياناتي؟",
+   "a": "البيانات مشفّرة أثناء النقل بتقنية TLS وأثناء التخزين. ولا يصل إلى بيانات العملاء إلا أعضاء الفريق المخوّلون الذين يحتاجون إليها، مع مصادقة قوية. تُحصر صلاحيات التكامل في أدنى ما يتطلبه مسار العمل، ويُسجَّل النشاط، وإذا أكدت هالا AI وقوع حادثة تمس بياناتك فإنها تُبلغك دون تأخير غير مبرر."
+  }
+ },
+ {
+  "id": "D3",
+  "group": "D",
+  "en": {
+   "q": "Does the AI tell callers it is an AI?",
+   "a": "Yes. By default the greeting identifies HallaAI as the business's AI receptionist, for example: \"I'm Halla AI, the AI receptionist for [Your Business].\" HallaAI recommends keeping this on because it builds trust and keeps you transparent with customers."
+  },
+  "ar": {
+   "q": "هل يخبر الموظف الافتراضي المتصلين بأنه ذكاء اصطناعي؟",
+   "a": "نعم. افتراضياً تعرّف التحية بهالا AI على أنها الموظف الافتراضي بالذكاء الاصطناعي للشركة، مثلاً: «معك هالا AI، الموظف الافتراضي بالذكاء الاصطناعي لـ[اسم شركتك].» وتوصي هالا AI بإبقاء ذلك مفعّلاً لأنه يبني الثقة ويحافظ على شفافيتك مع عملائك."
+  }
+ },
+ {
+  "id": "D4",
+  "group": "D",
+  "en": {
+   "q": "Can I record calls?",
+   "a": "Yes, but recording is off by default. In the UAE, recording a conversation without the consent of the people involved can be a criminal offence under Federal Decree-Law No. 34 of 2021. If you enable recording, tell callers at the start of the call and obtain their consent. Other GCC countries have their own rules, so check before enabling it. This is general information, not legal advice."
+  },
+  "ar": {
+   "q": "هل يمكنني تسجيل المكالمات؟",
+   "a": "نعم، لكن التسجيل متوقف افتراضياً. في الإمارات، قد يُعدّ تسجيل المحادثة دون موافقة المعنيين جريمة بموجب المرسوم بقانون اتحادي رقم 34 لسنة 2021. وإن فعّلت التسجيل، فأبلغ المتصلين في بداية المكالمة واحصل على موافقتهم. ولدى دول الخليج الأخرى قواعدها الخاصة، فتحقق منها قبل التفعيل. هذه معلومات عامة وليست استشارة قانونية."
+  }
+ },
+ {
+  "id": "D5",
+  "group": "D",
+  "en": {
+   "q": "Which data protection laws apply?",
+   "a": "In the UAE mainland, personal data is governed by Federal Decree-Law No. 45 of 2021 (the UAE PDPL), and free zones such as DIFC and ADGM have their own regimes. Saudi Arabia's Personal Data Protection Law has been enforceable since 14 September 2024 and includes rules on transferring personal data outside the Kingdom. Tell HallaAI your country and sector at onboarding. This is general information, not legal advice."
+  },
+  "ar": {
+   "q": "ما قوانين حماية البيانات المنطبقة؟",
+   "a": "في البر الرئيسي للإمارات تخضع البيانات الشخصية للمرسوم بقانون اتحادي رقم 45 لسنة 2021 (قانون حماية البيانات الشخصية الإماراتي)، وللمناطق الحرة مثل مركز دبي المالي العالمي وسوق أبوظبي العالمي أنظمتها الخاصة. ويسري نظام حماية البيانات الشخصية في السعودية منذ 14 سبتمبر 2024 ويتضمن قواعد لنقل البيانات الشخصية خارج المملكة. أخبر هالا AI ببلدك وقطاعك عند البدء. هذه معلومات عامة وليست استشارة قانونية."
+  }
+ },
+ {
+  "id": "I1",
+  "group": "I",
+  "en": {
+   "q": "Does the AI give medical advice or handle urgent symptoms?",
+   "a": "No. The HallaAI AI Receptionist never gives medical advice or diagnoses. It books appointments, answers practical questions such as clinic location and hours, and captures name, mobile number, treatment, preferred doctor and time. Urgent symptoms go to your staff or the emergency number you set. It answers in Arabic or English."
+  },
+  "ar": {
+   "q": "هل يقدّم الذكاء الاصطناعي نصائح طبية أو يتعامل مع الأعراض العاجلة؟",
+   "a": "لا. لا يقدّم الموظف الافتراضي من هالا AI نصائح طبية ولا تشخيصات. إنه يحجز المواعيد، ويجيب عن الأسئلة العملية مثل موقع العيادة وساعات العمل، ويدوّن الاسم ورقم الجوال والعلاج والطبيب والوقت المفضّل. وتُحوَّل الأعراض العاجلة إلى موظفيك أو إلى رقم الطوارئ الذي تحدده. ويجيب بالعربية أو الإنجليزية."
+  }
+ },
+ {
+  "id": "I2",
+  "group": "I",
+  "en": {
+   "q": "Where is a clinic's patient data stored?",
+   "a": "Medical practices in the UAE need data stored in the UAE, and practices in Saudi Arabia need theirs stored in Saudi Arabia. HallaAI can arrange in-country storage when the law requires it. Tell HallaAI your country at the fit check or onboarding, and confirm your obligations with your legal adviser."
+  },
+  "ar": {
+   "q": "أين تُحفظ بيانات مرضى العيادة؟",
+   "a": "تحتاج المنشآت الطبية في الإمارات إلى حفظ بياناتها في الإمارات، وتحتاج المنشآت في السعودية إلى حفظ بياناتها في السعودية. وتستطيع هالا AI ترتيب حفظ البيانات داخل البلد حين يشترط القانون ذلك. أخبرنا ببلدك في فحص الملاءمة أو عند البدء، وتأكد من التزاماتك مع مستشارك القانوني."
+  }
+ },
+ {
+  "id": "I3",
+  "group": "I",
+  "en": {
+   "q": "What does the AI collect when a new client calls?",
+   "a": "For law firms it collects the matter type, jurisdiction, deadlines and the names your conflict check needs. For business-setup advisers it captures the business activity, free zone or mainland, partners and visas needed, then books the consultation in Arabic or English."
+  },
+  "ar": {
+   "q": "ما الذي يجمعه الذكاء الاصطناعي عندما يتصل عميل جديد؟",
+   "a": "لمكاتب المحاماة يجمع نوع المسألة القانونية والاختصاص القضائي والمواعيد النهائية وأسماء الأطراف التي يحتاجها فحص تضارب المصالح. ولمستشاري تأسيس الشركات يدوّن النشاط التجاري والمنطقة الحرة أو البر الرئيسي والشركاء والتأشيرات المطلوبة، ثم يحجز الاستشارة بالعربية أو الإنجليزية."
+  }
+ },
+ {
+  "id": "I4",
+  "group": "I",
+  "en": {
+   "q": "How does the AI handle urgent legal matters?",
+   "a": "Hearing dates and other time-sensitive matters are flagged and routed immediately to the lawyer on call, with the details already collected."
+  },
+  "ar": {
+   "q": "كيف يتعامل مع المسائل القانونية العاجلة؟",
+   "a": "تُعلَّم مواعيد الجلسات والمسائل الحساسة للوقت وتُوجَّه فوراً إلى المحامي المناوب، مع التفاصيل التي جُمعت مسبقاً."
+  }
+ },
+ {
+  "id": "I5",
+  "group": "I",
+  "en": {
+   "q": "Does the AI give quotes or advice?",
+   "a": "No. The AI Receptionist only collects details. Advice and quotes stay with your licensed team, and the AI books the consultation or callback in Arabic or English."
+  },
+  "ar": {
+   "q": "هل يقدّم الذكاء الاصطناعي عروض أسعار أو نصائح؟",
+   "a": "لا. يكتفي الموظف الافتراضي بجمع التفاصيل. وتبقى النصيحة وعروض الأسعار لدى فريقك المرخّص، ويحجز الموظف الاستشارة أو موعد معاودة الاتصال بالعربية أو الإنجليزية."
+  }
+ },
+ {
+  "id": "I6",
+  "group": "I",
+  "en": {
+   "q": "What does the AI capture on a quote or renewal call?",
+   "a": "For insurance it captures the type of cover (motor, health, home or business), the renewal date and the current insurer. For mortgages it captures the purchase price, deposit, employment type and timeline."
+  },
+  "ar": {
+   "q": "ما الذي يدوّنه في مكالمة طلب عرض سعر أو تجديد؟",
+   "a": "في التأمين يدوّن نوع التغطية (مركبات أو صحي أو منزل أو أعمال) وتاريخ التجديد وشركة التأمين الحالية. وفي التمويل العقاري يدوّن سعر الشراء والدفعة الأولى ونوع التوظيف والجدول الزمني."
+  }
+ },
+ {
+  "id": "I7",
+  "group": "I",
+  "en": {
+   "q": "What does the AI ask a buyer or tenant?",
+   "a": "Whether they want to buy or rent, the area, budget, number of bedrooms, move-in timeline, and cash or mortgage. Off-plan and ready properties have separate flows, with the project or listing reference captured."
+  },
+  "ar": {
+   "q": "ماذا يسأل الذكاء الاصطناعي المشتري أو المستأجر؟",
+   "a": "إن كان يريد الشراء أم الإيجار، والمنطقة، والميزانية، وعدد غرف النوم، وموعد الانتقال، والدفع نقداً أم بتمويل عقاري. وللعقارات على الخارطة والجاهزة مسارَان منفصلان، مع تدوين مرجع المشروع أو الإعلان."
+  }
+ },
+ {
+  "id": "I8",
+  "group": "I",
+  "en": {
+   "q": "How do serious buyers reach my agents?",
+   "a": "The AI books the viewing into your agent's calendar, and ready buyers reach your agent's phone with a summary before they call back."
+  },
+  "ar": {
+   "q": "كيف يصل المشترون الجادّون إلى وكلائي؟",
+   "a": "يحجز الموظف المعاينة في تقويم الوكيل، ويصل إلى هاتف وكيلك ملخص عن المشتري الجاهز قبل أن يعاود الاتصال به."
+  }
+ },
+ {
+  "id": "I9",
+  "group": "I",
+  "en": {
+   "q": "What does the AI ask parents and students?",
+   "a": "The child's age or year group, the curriculum of interest and the start date, in Arabic or English, so your admissions team has the essentials before they follow up."
+  },
+  "ar": {
+   "q": "ماذا يسأل الذكاء الاصطناعي أولياء الأمور والطلاب؟",
+   "a": "عمر الطفل أو صفّه الدراسي، والمنهج المطلوب، وموعد البدء، بالعربية أو الإنجليزية، فيجد فريق القبول الأساسيات بين يديه قبل المتابعة."
+  }
+ },
+ {
+  "id": "I10",
+  "group": "I",
+  "en": {
+   "q": "Can the AI book school tours and answer fee questions?",
+   "a": "Yes. It books visits into the slots your team opens and answers fees, hours and location questions from the information you provide."
+  },
+  "ar": {
+   "q": "هل يحجز الجولات المدرسية ويجيب عن أسئلة الرسوم؟",
+   "a": "نعم. يحجز الزيارات في المواعيد التي يفتحها فريقك، ويجيب عن أسئلة الرسوم وساعات الدوام والموقع من المعلومات التي تزوّده بها."
+  }
+ },
+ {
+  "id": "I11",
+  "group": "I",
+  "en": {
+   "q": "What does the AI record for a reservation?",
+   "a": "Date, time, party size, seating preference and special occasions, recorded for your team and confirmed to the guest in Arabic or English."
+  },
+  "ar": {
+   "q": "ماذا يدوّن عند الحجز؟",
+   "a": "التاريخ والوقت وعدد الأشخاص وتفضيل الجلوس والمناسبات الخاصة، ويسجّلها لفريقك ويؤكدها للضيف بالعربية أو الإنجليزية."
+  }
+ },
+ {
+  "id": "I12",
+  "group": "I",
+  "en": {
+   "q": "How are group and event enquiries handled?",
+   "a": "Larger bookings go to your sales team with the details already collected. The AI also answers routine questions about menus, hours and directions."
+  },
+  "ar": {
+   "q": "كيف تُعالَج طلبات المجموعات والفعاليات؟",
+   "a": "تُحوَّل الحجوزات الكبيرة إلى فريق المبيعات لديك مع التفاصيل التي جُمعت مسبقاً. ويجيب الموظف أيضاً عن الأسئلة الروتينية عن القوائم وساعات العمل والاتجاهات."
+  }
+ },
+ {
+  "id": "I13",
+  "group": "I",
+  "en": {
+   "q": "What can the AI book?",
+   "a": "For dealers, test drives and showroom visits (model, budget and preferred time). For rental companies, enquiries with dates, pick-up location and licence type. For service centres, service slots."
+  },
+  "ar": {
+   "q": "ماذا يستطيع الذكاء الاصطناعي أن يحجز؟",
+   "a": "للوكلاء: تجارب القيادة وزيارات المعرض (الطراز والميزانية والوقت المفضّل). ولشركات التأجير: الاستفسارات مع التواريخ وموقع الاستلام ونوع رخصة القيادة. ولمراكز الصيانة: مواعيد الصيانة."
+  }
+ },
+ {
+  "id": "I14",
+  "group": "I",
+  "en": {
+   "q": "How are breakdowns handled?",
+   "a": "The AI logs the vehicle, the fault and the time, and flags breakdowns to your team."
+  },
+  "ar": {
+   "q": "كيف تُعالَج أعطال السيارات؟",
+   "a": "يدوّن الموظف المركبة والعطل والوقت، ويُنبّه فريقك إلى حالات العطل."
+  }
+ }
+]

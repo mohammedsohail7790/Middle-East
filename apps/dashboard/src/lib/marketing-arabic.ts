@@ -1,12 +1,12 @@
 import { localizedPath, type MarketingLang } from "@/lib/marketing-routes";
 
 /**
- * Arabic pages have their own addresses (/ar/...). Until the Arabic wording has been reviewed they are kept out of search:
- * the pages answer with "noindex" and are left out of the sitemap. Set ARABIC_PAGES_INDEXABLE=1 to open them to search engines
- * (this also adds the English/Arabic "hreflang" links and the Arabic sitemap entries).
+ * Arabic pages have their own addresses (/ar/...). The founder approved opening them to search engines on 7 Dec 2026, so they are indexable
+ * and carry the English/Arabic "hreflang" links and the Arabic sitemap entries. Set ARABIC_PAGES_INDEXABLE=0 to hide them again
+ * (the pages then answer with "noindex" and are left out of the sitemap).
  */
 export function arabicPagesIndexable(env: NodeJS.ProcessEnv = process.env): boolean {
-  return env.ARABIC_PAGES_INDEXABLE === "1";
+  return env.ARABIC_PAGES_INDEXABLE !== "0";
 }
 
 const stripTags = (html: string): string =>

@@ -6,6 +6,7 @@ import MarketingSPA from "@/components/marketing/MarketingSPA";
 import { isKnownMarketingPath, plainAppPath, resolveMarketingPage, splitLocale } from "@/lib/marketing-routes";
 import { localizedMarketingMetadata } from "@/lib/marketing-metadata";
 import { extractPageHtml } from "@/lib/marketing-ssr";
+import { expandFaqMarkers, faqEntriesForPage, faqJsonLd } from "@/lib/marketing-faq";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -45,5 +46,13 @@ export default async function MarketingCatchAllPage({
   if (!isKnownMarketingPath(path, pageIds)) notFound();
   const pageId = resolveMarketingPage(path);
   const { lang, explicit } = splitLocale(path);
-  return <MarketingSPA bodyHtml={bodyHtml} initialPage={pageId} initialLang={explicit ? lang : undefined} ssrHtml={extractPageHtml(bodyHtml, pageId)} />;
+  // FAQPage data for exactly the questions this page shows, in the page's language (English unless the address is /ar/...).
+  const faqLd = faqJsonLd(faqEntriesForPage(bodyHtml, pageId), lang);
+  const expanded = expandFaqMarkers(bodyHtml);
+  return (
+    <>
+      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqLd }} />}
+      <MarketingSPA bodyHtml={expanded} initialPage={pageId} initialLang={explicit ? lang : undefined} ssrHtml={extractPageHtml(expanded, pageId)} />
+    </>
+  );
 }

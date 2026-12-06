@@ -1,8 +1,9 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { readFileSync } from "fs";
 import { join } from "path";
 import MarketingSPA from "@/components/marketing/MarketingSPA";
 import { extractPageHtml } from "@/lib/marketing-ssr";
+import { expandFaqMarkers, faqEntriesForPage, faqJsonLd } from "@/lib/marketing-faq";
 
 export const metadata: Metadata = {
   title: "Halla AI | End-to-End AI Systems for Businesses",
@@ -40,5 +41,12 @@ function getMarketingBodyHtml(): string {
 
 export default function HomePage() {
   const bodyHtml = getMarketingBodyHtml();
-  return <MarketingSPA bodyHtml={bodyHtml} initialPage="consultancy" ssrHtml={extractPageHtml(bodyHtml, "consultancy")} />;
+  const faqLd = faqJsonLd(faqEntriesForPage(bodyHtml, "consultancy"), "en");
+  const expanded = expandFaqMarkers(bodyHtml);
+  return (
+    <>
+      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqLd }} />}
+      <MarketingSPA bodyHtml={expanded} initialPage="consultancy" ssrHtml={extractPageHtml(expanded, "consultancy")} />
+    </>
+  );
 }
