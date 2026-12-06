@@ -26,12 +26,12 @@ describe("pricing content", () => {
     expect(all).not.toMatch(/99\.9|uptime|\bSLA\b|residency|hosting/i);
   });
 
-  it("the live pricing copy has no uptime SLA and answers the UAE hosting question", () => {
+  it("the live pricing copy has no uptime SLA, and the old duplicate UAE hosting answers are gone (data location is FAQ D1 in the master copy)", () => {
     const html = readFileSync(join(__dirname, "../../public/marketing-body.html"), "utf8");
     expect(html).not.toMatch(/99\.9% uptime/i);
     expect(html).not.toMatch(/uptime SLA/i);
-    expect(html.match(/Can Halla AI provide local UAE hosting\?/g)?.length).toBe(2);
-    expect(html).toMatch(/Local UAE hosting is possible on request/);
+    expect(html).not.toMatch(/Can Halla AI provide local UAE hosting\?/);
+    expect(html).not.toMatch(/Local UAE hosting is possible on request/);
     expect(html.match(/Everything in Professional, plus increased minutes\./g)?.length).toBe(2);
   });
 
