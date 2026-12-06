@@ -37,6 +37,6 @@ export function linkifyPages(root: HTMLElement, lang: MarketingLang = "en") {
 export function titleForPage(page: string): string | null {
   const h1 = document.querySelector<HTMLElement>(`#page-${page} h1`);
   const text = h1?.innerText.replace(/\s+/g, " ").trim();
-  return text ? `${text} | Halla AI` : null;
+  return text ? `${text} | HallaAI` : null;
 }
 

@@ -87,7 +87,7 @@ describe("marketing page behaviour in the browser", () => {
   it("uses a page's own headline as the tab title", () => {
     document.body.innerHTML = '<div id="page-pricing"><h1>Simple pricing.  Start free.</h1></div>';
     Object.defineProperty(HTMLElement.prototype, "innerText", { configurable: true, get() { return this.textContent; } });
-    expect(titleForPage("pricing")).toBe("Simple pricing. Start free. | Halla AI");
+    expect(titleForPage("pricing")).toBe("Simple pricing. Start free. | HallaAI");
     expect(titleForPage("missing")).toBeNull();
   });
 });

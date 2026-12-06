@@ -16,7 +16,7 @@ function ar(en: string): string {
 export const bi = (en: string): string => `<span class="lang-en">${escapeHtml(en)}</span><span class="lang-ar">${escapeHtml(ar(en))}</span>`;
 /** The strings of the generated pages that need Arabic: used by the test that checks none is missing. */
 export const PAGE_STRINGS = [
-  'Halla AI Consultancy', 'Opportunity Audit questionnaire', 'Send my answers →', 'Choose…', 'Process', 'System', 'Add another process', 'Add another system',
+  'HallaAI Consultancy', 'Opportunity Audit questionnaire', 'Send my answers →', 'Choose…', 'Process', 'System', 'Add another process', 'Add another system',
   'The details we need to study your business. It takes about 20 minutes. Your answers are saved on this device as you type, so you can close the page and come back.',
   'Answer what you can and leave the rest blank; "not sure" is a fine answer. Please do not type passwords, card numbers or ID numbers. We treat everything you send as confidential. If you would like an NDA signed before you send it, write to hello@hallaai.com first.',
   'Your audit is ready', 'Pay the audit fee and we send you the full audit.', 'Checking your link…', 'Pay securely →',
@@ -55,7 +55,7 @@ function section(s: Section): string {
   return `<div>${head}${blocks}<button type="button" class="btn btn-secondary" style="margin-top:16px" data-add="${s.id}" data-noun="${escapeHtml(noun)}">+ ${bi('Add another ' + noun.toLowerCase())}</button></div>`;
 }
 
-const hero = (title: string, text: string) => `<section class="cx cx-light cx-head"><div class="cx-wrap"><div class="cx-eyebrow cx-ey-light">${bi('Halla AI Consultancy')}</div><h1 class="cx-h1 cx-h1-sm">${bi(title)}</h1><p class="cx-lead">${bi(text)}</p></div></section>`;
+const hero = (title: string, text: string) => `<section class="cx cx-light cx-head"><div class="cx-wrap"><div class="cx-eyebrow cx-ey-light">${bi('HallaAI Consultancy')}</div><h1 class="cx-h1 cx-h1-sm">${bi(title)}</h1><p class="cx-lead">${bi(text)}</p></div></section>`;
 
 export function renderAuditPages(): string {
   const form2 = `<div id="page-audit" class="page">

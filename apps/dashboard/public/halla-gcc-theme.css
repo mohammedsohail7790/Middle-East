@@ -461,3 +461,18 @@ html[dir="rtl"] #marketing-spa-root h1.cx-h1.cx-h1-rx{font-size:clamp(1.76rem,1.
 @media (max-width:640px){
   #marketing-spa-root h1.cx-h1.cx-h1-rx{font-size:clamp(1.68rem,7.6vw,2.32rem)}
 }
+
+/* SEO setup (Dec 2026): sub-headings and the "at a glance" block, plus blog/post titles that are now H2 instead of H3. */
+#marketing-spa-root h2.cx-sub,#marketing-spa-root h2.cx-faq-group{font-family:var(--font-display);font-weight:600;font-size:clamp(1.6rem,1.2rem + 1.4vw,2.2rem);line-height:1.15;letter-spacing:-.01em;margin:0 0 14px;color:#121417;max-width:900px}
+#marketing-spa-root h2.cx-faq-group{margin:56px 0 4px}
+#marketing-spa-root .cx-faqs-dark ~ h2.cx-faq-group,#marketing-spa-root .cx-dark h2.cx-sub,#marketing-spa-root .cx-dark h2.cx-faq-group{color:#F4EFE4}
+#marketing-spa-root .cx-subtext{margin:0 0 28px;max-width:760px;color:#4B4B50;line-height:1.7;font-size:1.1rem}
+#marketing-spa-root .cx-glance dl{margin:18px 0 0;max-width:900px}
+#marketing-spa-root .cx-glance dl>div{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-top:1px solid rgba(18,20,23,.16)}
+#marketing-spa-root .cx-glance dt{font-weight:600;color:#85631F}
+#marketing-spa-root .cx-glance dd{margin:0;color:#4B4B50;line-height:1.65;font-size:1.05rem}
+@media (max-width:640px){#marketing-spa-root .cx-glance dl>div{grid-template-columns:1fr;gap:4px}}
+#marketing-spa-root .cx-row h2{font-family:var(--font);font-size:1.65rem;font-weight:600;margin:0 0 10px;letter-spacing:0;color:#121417}
+#marketing-spa-root .cx-dark .cx-row h2{color:#F4EFE4}
+#marketing-spa-root .cx-related .cx-row h2 a{color:#121417;text-decoration:none;border-bottom:1px solid rgba(18,20,23,.3)}
+#marketing-spa-root .cx-related .cx-row h2 a:hover{border-bottom-color:#85631F;color:#85631F}

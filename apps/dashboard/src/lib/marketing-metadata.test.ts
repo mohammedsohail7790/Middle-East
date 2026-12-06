@@ -19,7 +19,7 @@ describe("marketing share images", () => {
   });
 
   it("gives the consultancy and automation pages the consultancy card", () => {
-    for (const id of ["consultancy", "ai-consultancy", "intelligence", "svc-operations", "consult-signup", "fit-check", "audit-info"]) {
+    for (const id of ["consultancy", "ai-consultancy", "intelligence", "svc-operations", "fit-check", "audit-info"]) {
       expect(imageOf(id)?.url, id).toBe("/og-halla-consultancy.png");
     }
   });
@@ -31,7 +31,7 @@ describe("marketing share images", () => {
   });
 
   it("adds no preview to the private audit pages that open from an emailed link", () => {
-    for (const id of ["audit", "audit-pay", "audit-paid"]) {
+    for (const id of ["audit", "audit-pay", "audit-paid", "consult-signup"]) {
       const m = marketingMetadata(id, `/${id}`);
       expect(m.openGraph, id).toBeUndefined();
       expect(m.robots).toMatchObject({ index: false });
@@ -40,8 +40,8 @@ describe("marketing share images", () => {
 
   it("keeps each page's own title and description", () => {
     const m = marketingMetadata("pricing", "/pricing");
-    expect(m.title).toEqual({ absolute: "AI Receptionist Pricing | Halla AI" });
-    expect((m.openGraph as { title?: string }).title).toBe("AI Receptionist Pricing | Halla AI");
+    expect(m.title).toEqual({ absolute: "AI Receptionist Pricing in AED - HallaAI" });
+    expect((m.openGraph as { title?: string }).title).toBe("AI Receptionist Pricing in AED - HallaAI");
   });
 
   it("points at image files that exist and are a sensible size", () => {

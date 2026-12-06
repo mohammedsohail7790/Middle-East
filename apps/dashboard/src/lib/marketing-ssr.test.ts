@@ -31,10 +31,10 @@ describe("extractPageHtml", () => {
 });
 
 describe("marketingMetadata", () => {
-  it("describes the home page as the general Halla AI landing page, with its own canonical address and no doubled brand name", () => {
+  it("describes the home page as the general HallaAI landing page, with its own canonical address and no doubled brand name", () => {
     const m = marketingMetadata("consultancy", "/en");
-    expect(m.title).toEqual({ absolute: "Halla AI | End-to-End AI Systems for Businesses" });
-    expect(String(m.description)).toContain("connected AI systems");
+    expect(m.title).toEqual({ absolute: "HallaAI - AI Receptionist, Automation & Consultancy" });
+    expect(String(m.description)).toContain("AI systems for GCC businesses");
     expect(String(m.description).length).toBeLessThanOrEqual(160); // Bing flags longer descriptions
     expect(m.alternates?.canonical).toBe("/en");
     expect(m.openGraph?.url).toBe("/en");
@@ -42,7 +42,7 @@ describe("marketingMetadata", () => {
 
   it("gives every solutions, blog, industry and legal page its own title and canonical address", () => {
     const m = marketingMetadata("solutions-answering", "/solutions/answering");
-    expect(m.title).toEqual({ absolute: "24/7 AI Answering Service | Halla AI" });
+    expect(m.title).toEqual({ absolute: "24/7 AI Answering Service in Arabic & English - HallaAI" });
     expect(m.alternates?.canonical).toBe("/solutions/answering");
     for (const id of ["blog-emergency", "industry-clinics", "vs-smith", "forwarding", "security", "privacy", "terms"]) {
       const t = marketingMetadata(id, "/x").title as { absolute: string };
@@ -52,19 +52,19 @@ describe("marketingMetadata", () => {
 
   it("falls back to the default title for a page that has none", () => {
     const m = marketingMetadata("no-such-page", "/no-such-page");
-    expect(m.title).toBe("Halla AI – Smart • Seamless • Always");
+    expect(m.title).toEqual({ absolute: "HallaAI - AI Receptionist, Automation & Consultancy" });
   });
 
   it("gives the main receptionist pages their own title, description and canonical address", () => {
     const m = marketingMetadata("pricing", "/pricing");
-    expect(m.title).toEqual({ absolute: "AI Receptionist Pricing | Halla AI" });
-    expect(String(m.description)).toContain("from AED 150 a month");
+    expect(m.title).toEqual({ absolute: "AI Receptionist Pricing in AED - HallaAI" });
+    expect(String(m.description)).toContain("from AED 150 per month");
     expect(m.alternates?.canonical).toBe("/pricing");
   });
 
   it("gives the fit-check page its own title, description and canonical address", () => {
     const m = marketingMetadata("fit-check", "/fit-check");
-    expect(m.title).toEqual({ absolute: "Is Halla AI a fit for your business? | Halla AI Consultancy" });
+    expect(m.title).toEqual({ absolute: "Free 3-Minute Fit Check for Your Business - HallaAI" });
     expect(String(m.description)).toContain("quick questions about your company");
     expect(m.alternates?.canonical).toBe("/fit-check");
   });
@@ -88,7 +88,7 @@ describe("marketingMetadata", () => {
   it("gives the AI Consultancy page its own address, title and first-HTML content", () => {
     expect(resolveMarketingPage("/ai-consultancy")).toBe("ai-consultancy");
     const m = marketingMetadata("ai-consultancy", "/ai-consultancy");
-    expect(m.title).toEqual({ absolute: "AI Consultancy for Small and Mid-Sized Businesses | Halla AI" });
+    expect(m.title).toEqual({ absolute: "AI Consultancy and Opportunity Audit - HallaAI" });
     expect(m.alternates?.canonical).toBe("/ai-consultancy");
     const html = extractPageHtml(body, "ai-consultancy");
     expect(html).toMatch(/^<div id="page-ai-consultancy" class="page active"/);

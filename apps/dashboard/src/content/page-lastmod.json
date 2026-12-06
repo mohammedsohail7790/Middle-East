@@ -1,0 +1,186 @@
+{
+  "home": {
+    "hash": "41ea656c4fa14276",
+    "lastmod": "2026-12-07"
+  },
+  "features": {
+    "hash": "8febcc9d1a39fa62",
+    "lastmod": "2026-12-07"
+  },
+  "pricing": {
+    "hash": "8c3c45f8c01a57d4",
+    "lastmod": "2026-12-07"
+  },
+  "how-it-works": {
+    "hash": "ff510f099b07eb2f",
+    "lastmod": "2026-12-07"
+  },
+  "compliance": {
+    "hash": "823fa602c11e697e",
+    "lastmod": "2026-12-07"
+  },
+  "integrations": {
+    "hash": "1ceeb7f8e87fb773",
+    "lastmod": "2026-12-07"
+  },
+  "solutions": {
+    "hash": "56f284ab0c3635c6",
+    "lastmod": "2026-12-07"
+  },
+  "solutions-answering": {
+    "hash": "61aaef704ef8712b",
+    "lastmod": "2026-12-07"
+  },
+  "solutions-scheduling": {
+    "hash": "334f9c61252c5cb5",
+    "lastmod": "2026-12-07"
+  },
+  "solutions-messages": {
+    "hash": "72df2a25ae349adc",
+    "lastmod": "2026-12-07"
+  },
+  "solutions-routing": {
+    "hash": "c3bd9876ec6ea207",
+    "lastmod": "2026-12-07"
+  },
+  "solutions-multilingual": {
+    "hash": "5ecdbb57d31a702f",
+    "lastmod": "2026-12-07"
+  },
+  "solutions-afterhours": {
+    "hash": "c45ef158ad3f4253",
+    "lastmod": "2026-12-07"
+  },
+  "solutions-screening": {
+    "hash": "dee3c509a7d4ae2b",
+    "lastmod": "2026-12-07"
+  },
+  "industries-all": {
+    "hash": "3329f53107248785",
+    "lastmod": "2026-12-07"
+  },
+  "solutions-leads": {
+    "hash": "d91ef472e0d70c3f",
+    "lastmod": "2026-12-07"
+  },
+  "roi": {
+    "hash": "413c08f20f42181c",
+    "lastmod": "2026-12-07"
+  },
+  "blog": {
+    "hash": "69e8d62fe59cdf70",
+    "lastmod": "2026-12-07"
+  },
+  "blog-emergency": {
+    "hash": "2b9f1dcda1d7da72",
+    "lastmod": "2026-12-07"
+  },
+  "blog-ai-disclosure": {
+    "hash": "d727ed49f9a48c35",
+    "lastmod": "2026-12-07"
+  },
+  "blog-crm-integrations": {
+    "hash": "2b3aa3da2cbd48ae",
+    "lastmod": "2026-12-07"
+  },
+  "blog-per-minute": {
+    "hash": "020d2a59a27e147d",
+    "lastmod": "2026-12-07"
+  },
+  "industry-clinics": {
+    "hash": "be12c16be59f1244",
+    "lastmod": "2026-12-07"
+  },
+  "industry-legal": {
+    "hash": "02b5ee8bef64c717",
+    "lastmod": "2026-12-07"
+  },
+  "industry-insurance": {
+    "hash": "2995421a487ee1a0",
+    "lastmod": "2026-12-07"
+  },
+  "industry-realtors": {
+    "hash": "1441388755dafe93",
+    "lastmod": "2026-12-07"
+  },
+  "industry-education": {
+    "hash": "7fbf0f82e34fc623",
+    "lastmod": "2026-12-07"
+  },
+  "industry-hospitality": {
+    "hash": "f787b11bc81d2696",
+    "lastmod": "2026-12-07"
+  },
+  "industry-automotive": {
+    "hash": "46c11ac7f39d6c85",
+    "lastmod": "2026-12-07"
+  },
+  "industry-hvac": {
+    "hash": "80dbf834bfc0d9a9",
+    "lastmod": "2026-12-07"
+  },
+  "forwarding": {
+    "hash": "347ed465a0ab6afc",
+    "lastmod": "2026-12-07"
+  },
+  "ai-vs-human": {
+    "hash": "998781517833b983",
+    "lastmod": "2026-12-07"
+  },
+  "vs-smith": {
+    "hash": "7f79be8c592f1e1e",
+    "lastmod": "2026-12-07"
+  },
+  "vs-ruby": {
+    "hash": "9c7986070dfcfa92",
+    "lastmod": "2026-12-07"
+  },
+  "faq": {
+    "hash": "38afa0a47aa1a2f4",
+    "lastmod": "2026-12-07"
+  },
+  "about": {
+    "hash": "94a69ccc4e3867bf",
+    "lastmod": "2026-12-07"
+  },
+  "contact": {
+    "hash": "a690bf1bfdbade0a",
+    "lastmod": "2026-12-07"
+  },
+  "consultancy": {
+    "hash": "f7722d031661113d",
+    "lastmod": "2026-12-07"
+  },
+  "audit-info": {
+    "hash": "72ab0a5ef7ae7833",
+    "lastmod": "2026-12-07"
+  },
+  "ai-consultancy": {
+    "hash": "a27881dd33b123ec",
+    "lastmod": "2026-12-07"
+  },
+  "intelligence": {
+    "hash": "b0808d37797ea66e",
+    "lastmod": "2026-12-07"
+  },
+  "svc-operations": {
+    "hash": "916ea288bf523609",
+    "lastmod": "2026-12-07"
+  },
+  "fit-check": {
+    "hash": "7d63c71d71ef6798",
+    "lastmod": "2026-12-07"
+  },
+  "security": {
+    "hash": "53c8451b322486a3",
+    "lastmod": "2026-12-07"
+  },
+  "privacy": {
+    "hash": "c93911b578c86851",
+    "lastmod": "2026-12-07"
+  },
+  "terms": {
+    "hash": "e3fdf5aaccd60e17",
+    "lastmod": "2026-12-07"
+  }
+}

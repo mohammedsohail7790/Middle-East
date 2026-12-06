@@ -5,26 +5,26 @@ import "@/styles/apple-dashboard.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Halla AI | End-to-End AI Systems for Businesses",
-    template: "%s | Halla AI",
+    default: "HallaAI - AI Receptionist, Automation & Consultancy",
+    template: "%s | HallaAI",
   },
   description:
-    "We design, build and run connected AI systems for your operations, plus a 24/7 Arabic and English AI receptionist.",
+    "HallaAI builds AI systems for GCC businesses: a 24/7 Arabic and English AI receptionist, workflow automation and a fixed-price AI audit.",
   // The marketing site's own address. NEXT_PUBLIC_SITE_URL is the app's address on production (used for sign-in redirects), so it must not decide where search engines send visitors.
   metadataBase: new URL(process.env.NEXT_PUBLIC_MARKETING_URL || "https://www.hallaai.com"),
   openGraph: {
-    title: "Halla AI | End-to-End AI Systems for Businesses",
+    title: "HallaAI - AI Receptionist, Automation & Consultancy",
     description:
-      "We install AI systems for operations, growth, and brand — plus a receptionist that never misses a call.",
+      "HallaAI builds AI systems for GCC businesses: a 24/7 Arabic and English AI receptionist, workflow automation and a fixed-price AI audit.",
     type: "website",
-    siteName: "Halla AI",
+    siteName: "HallaAI",
     images: [{ url: "/og-halla-consultancy.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Halla AI | End-to-End AI Systems for Businesses",
+    title: "HallaAI - AI Receptionist, Automation & Consultancy",
     description:
-      "Connected AI systems for small business — and a 24/7 receptionist from AED 150/month.",
+      "HallaAI builds AI systems for GCC businesses: a 24/7 Arabic and English AI receptionist, workflow automation and a fixed-price AI audit.",
     images: ["/og-halla-consultancy.png"],
   },
   // Meta Business domain verification for hallaai.com.
