@@ -37,7 +37,8 @@ describe("marketing page behaviour in the browser", () => {
     const root = document.getElementById("root") as HTMLElement;
     // The real converter script from the page, with a price on a receptionist page, injected the same way the site does it.
     const script = body.slice(body.indexOf("<script>\n/* Currency display"), body.indexOf("</script>", body.indexOf("/* Currency display")) + 9);
-    root.innerHTML = `<div id="page-pricing"><span id="p">$39</span><span id="x">250 min · $0.20/min extra</span></div>${script}`;
+    // The page source is written in AED; each price keeps its USD reference for visitors who pick another currency.
+    root.innerHTML = `<div id="page-pricing"><span id="p" class="px" data-aed="150" data-usd="39">AED 150</span><span id="x">250 min · <span id="o" class="px" data-aed="0.40" data-usd="0.11">AED 0.40</span>/min extra</span><span id="ar" class="lang-ar"><span id="a2" class="px" data-aed="550" data-usd="149">550 د.إ</span></span></div>${script}`;
     const before = root.querySelector("script");
     runInlineScripts(root);
     const after = root.querySelector("script");
@@ -46,7 +47,21 @@ describe("marketing page behaviour in the browser", () => {
     new Function((after as HTMLScriptElement).text)();
     expect((window as unknown as { HallaCur?: { get(): string } }).HallaCur?.get()).toBe("AED");
     expect(document.getElementById("p")?.textContent).toBe("AED 150");
-    expect(document.getElementById("x")?.textContent).toBe("250 min · 75 fils/min extra");
+    expect(document.getElementById("x")?.textContent).toBe("250 min · AED 0.40/min extra");
+    expect(document.getElementById("a2")?.textContent).toBe("550 د.إ");
+  });
+
+  it("rebuilds the prices in the chosen currency from the same numbers, for visitors who pick USD or SAR", () => {
+    const root = document.getElementById("root") as HTMLElement;
+    const script = body.slice(body.indexOf("<script>\n/* Currency display"), body.indexOf("</script>", body.indexOf("/* Currency display")) + 9);
+    for (const [cur, plan, over] of [["USD", "$39", "$0.11"], ["SAR", "SAR 149", "SAR 0.41"]]) {
+      localStorage.setItem("halla_cur", cur);
+      root.innerHTML = `<div id="page-pricing"><span id="p" class="px" data-aed="150" data-usd="39">AED 150</span><span id="o" class="px" data-aed="0.40" data-usd="0.11">AED 0.40</span></div>${script}`;
+      runInlineScripts(root);
+      new Function((root.querySelector("script") as HTMLScriptElement).text)();
+      expect(document.getElementById("p")?.textContent).toBe(plan);
+      expect(document.getElementById("o")?.textContent).toBe(over);
+    }
   });
 
   it("leaves module scripts alone", () => {
