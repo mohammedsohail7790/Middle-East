@@ -4,6 +4,10 @@
  * renders consistently across Gmail, Outlook, and Apple Mail.
  */
 import { getDashboardBaseUrl } from '../integrations/oauth-redirect.js';
+import { brand, siteUrl } from '../brand.js';
+
+/** Where the logo and the footer link point: the website for Klaros, the dashboard host for Halla (unchanged). */
+const baseUrl = (): string => (brand().id === 'klaros' ? siteUrl().replace(/\/$/, '') : getDashboardBaseUrl());
 
 const FONT = "'Plus Jakarta Sans', 'Segoe UI', Helvetica, Arial, sans-serif";
 /** Display face of the website headings (Cormorant Garamond); Georgia is what most mail clients fall back to. */
@@ -46,7 +50,7 @@ export interface EmailLayoutOptions {
 }
 
 export function renderBrandedEmail(options: EmailLayoutOptions): string {
-  const logoUrl = `${getDashboardBaseUrl()}/logo-halla-dark.png`;
+  const logoUrl = process.env.EMAIL_LOGO_URL || `${baseUrl()}${brand().logoPath}`;
   const { eyebrow, title, bodyHtml, ctaLabel, ctaUrl, preheader } = options;
   const headerLabel = options.headerLabel ?? 'AI Consultancy';
 
@@ -93,7 +97,7 @@ ${preheaderBlock}
           <tr>
             <td bgcolor="${BRAND.ink}" class="px" style="background: ${BRAND.ink}; padding: 14px 40px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-                <td align="left"><img src="${logoUrl}" alt="Halla AI" width="120" style="width: 120px; height: auto; display: block; border: 0; font-family: ${FONT_DISPLAY}; font-size: 24px; font-weight: 600; color: ${BRAND.paper};"></td>
+                <td align="left"><img src="${logoUrl}" alt="${escapeHtml(brand().name)}" width="120" style="width: 120px; height: auto; display: block; border: 0; font-family: ${FONT_DISPLAY}; font-size: 24px; font-weight: 600; color: ${BRAND.paper};"></td>
                 <td align="right" style="font-family: ${FONT}; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: ${BRAND.gold};">${escapeHtml(headerLabel)}</td>
               </tr></table>
             </td>
@@ -114,10 +118,10 @@ ${preheaderBlock}
           <tr>
             <td class="px" style="background: ${BRAND.paper}; padding: 24px 40px; border-top: 1px solid ${BRAND.line};">
               <p style="margin: 0; font-family: ${FONT}; font-size: 12px; line-height: 1.7; color: ${BRAND.muted};">
-                <strong style="color: ${BRAND.ink};">Halla AI</strong> &middot; End-to-end AI systems for businesses
+                <strong style="color: ${BRAND.ink};">${escapeHtml(brand().name)}</strong> &middot; End-to-end AI systems for businesses
                 <br>
-                <a href="${getDashboardBaseUrl()}" style="color: ${BRAND.goldText}; text-decoration: none;">hallaai.com</a> &middot;
-                <a href="mailto:hello@hallaai.com" style="color: ${BRAND.goldText}; text-decoration: none;">hello@hallaai.com</a>
+                <a href="${baseUrl()}" style="color: ${BRAND.goldText}; text-decoration: none;">${brand().domain}</a> &middot;
+                <a href="mailto:${brand().supportEmail}" style="color: ${BRAND.goldText}; text-decoration: none;">${brand().supportEmail}</a>
               </p>
             </td>
           </tr>

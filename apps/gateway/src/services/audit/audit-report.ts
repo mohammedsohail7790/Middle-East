@@ -1,4 +1,5 @@
 import { estimateTimeline, quote, splitWeeks, type Assessment, type Quote, type Rates, type Timeline } from './audit-estimate.js';
+import { brand } from '../brand.js';
 
 /**
  * The shape of an audit report, and the rules that keep the AI inside it.
@@ -47,6 +48,7 @@ export const VALID_DAYS = 30;
 
 /** Arabic if most of the letters the client wrote are Arabic. The client's own words decide, not the page language. */
 export function detectLang(answers: Record<string, string>): Lang {
+  if (!brand().arabic) return 'en';
   const text = Object.values(answers).join(' ');
   const arabic = (text.match(/[؀-ۿ]/g) || []).length;
   const latin = (text.match(/[A-Za-z]/g) || []).length;

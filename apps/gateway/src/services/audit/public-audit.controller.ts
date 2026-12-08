@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import Stripe from 'stripe';
-import { asyncHandler, MiddlewareFactory } from '../../middleware/index.js';
+import { asyncHandler } from '../../middleware/error-handler.js';
+import { createRateLimit } from '../../middleware/rate-limit-factory.js';
 import { validate } from '../../middleware/validation.js';
 import { logger } from '../logger.js';
 import { escapeHtml, renderCallout, renderDetailList, renderSummaryStrip } from '../automation/email-template.js';
@@ -15,6 +16,8 @@ import { handlePaid, startDraft } from './audit-pipeline.js';
 import { markLeadStatusSafe } from '../consultancy/lead-store.js';
 import { handleSupportEvent } from '../consultancy/support-webhook.js';
 import { checkDraftData, deleteDraft, getDraft, saveDraft } from './audit-draft-store.js';
+import { brand, siteUrl } from '../brand.js';
+const SUPPORT = brand().supportEmail;
 
 /**
  * The paid Opportunity Audit. The flow runs on its own: the fit-check email has a button that emails the client a private link to Form 2 (the audit questionnaire); submitting it
@@ -22,7 +25,7 @@ import { checkDraftData, deleteDraft, getDraft, saveDraft } from './audit-draft-
  * There is no login and nothing is stored on our side: answers and payments reach us by email, and the links carry their own expiry.
  */
 
-const SITE = process.env.PUBLIC_SITE_URL || 'https://hallaai.com';
+const SITE = siteUrl();
 
 /** Emails already sent from our buttons, so a second click does not email the client twice. They live in memory, so a restart forgets them; the links also expire. */
 const approvedIds = new Set<string>();
@@ -32,10 +35,10 @@ const page = (title: string, bodyHtml: string): string =>
   `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${escapeHtml(title)}</title></head>` +
   `<body style="margin:0;background:#f6f5f2;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1b1f27"><div style="max-width:520px;margin:48px auto;background:#fff;border:1px solid #e3e0d8;border-radius:12px;padding:28px"><h1 style="font-size:22px;margin:0 0 12px">${escapeHtml(title)}</h1>${bodyHtml}</div></body></html>`;
 
-const readLimit = MiddlewareFactory.createRateLimit({ windowMs: 15 * 60 * 1000, max: 60, message: 'Too many requests. Please try again later.' });
-const writeLimit = MiddlewareFactory.createRateLimit({ windowMs: 15 * 60 * 1000, max: 10, message: 'Too many requests. Please try again later or email hello@hallaai.com.' });
+const readLimit = createRateLimit({ windowMs: 15 * 60 * 1000, max: 60, message: 'Too many requests. Please try again later.' });
+const writeLimit = createRateLimit({ windowMs: 15 * 60 * 1000, max: 10, message: 'Too many requests. Please try again later or email ' + SUPPORT + '.' });
 
-const draftWriteLimit = MiddlewareFactory.createRateLimit({ windowMs: 15 * 60 * 1000, max: 240, message: 'Too many requests. Please try again later.' });
+const draftWriteLimit = createRateLimit({ windowMs: 15 * 60 * 1000, max: 240, message: 'Too many requests. Please try again later.' });
 
 const MAX_ANSWER_CHARS = 4000;
 const MAX_TOTAL_CHARS = 60000;
@@ -57,15 +60,15 @@ type Checked = { ok: boolean; payload?: LinkPayload; status?: number; error?: st
 
 function checkToken(token: unknown, kind: LinkPayload['k']): Checked {
   const secret = process.env.AUDIT_LINK_SECRET;
-  if (!secret) return { ok: false, status: 503, error: 'This service is not set up yet. Please email hello@hallaai.com.' };
+  if (!secret) return { ok: false, status: 503, error: 'This service is not set up yet. Please email ' + SUPPORT + '.' };
   const result = verifyLink(String(token ?? ''), secret);
   if (!result.ok) {
     return (result as { reason: string }).reason === 'expired'
-      ? { ok: false, status: 410, error: 'This link has expired. Please email hello@hallaai.com and we will help.' }
-      : { ok: false, status: 400, error: 'This link is not valid. Please check you opened the whole link from our email, or write to hello@hallaai.com.' };
+      ? { ok: false, status: 410, error: 'This link has expired. Please email ' + SUPPORT + ' and we will help.' }
+      : { ok: false, status: 400, error: 'This link is not valid. Please check you opened the whole link from our email, or write to ' + SUPPORT + '.' };
   }
   const payload = (result as { payload: LinkPayload }).payload;
-  if (payload.k !== kind) return { ok: false, status: 400, error: 'This link is not valid for this page. Please write to hello@hallaai.com.' };
+  if (payload.k !== kind) return { ok: false, status: 400, error: 'This link is not valid for this page. Please write to ' + SUPPORT + '.' };
   return { ok: true, payload: (result as { payload: LinkPayload }).payload };
 }
 
@@ -86,7 +89,7 @@ export function createPublicAuditRouter(): Router {
       const t = String(req.query.t ?? '');
       const secret = process.env.AUDIT_LINK_SECRET;
       if (!secret) {
-        res.status(503).json({ valid: false, error: 'This service is not set up yet. Please email hello@hallaai.com.' });
+        res.status(503).json({ valid: false, error: 'This service is not set up yet. Please email ' + SUPPORT + '.' });
         return;
       }
       const result = verifyLink(t, secret);
@@ -306,12 +309,12 @@ export function createPublicAuditRouter(): Router {
         const sent = await sendAuditMail({ eyebrow: 'Audit questionnaire', title: `${p.company} submitted Form 2`, subject: `Form 2 received — ${p.company}`, bodyHtml: intro + sections, replyTo: p.email });
         if (sent === 'not-configured') {
           logger.error('[Audit] RESEND_API_KEY not configured, cannot deliver Form 2');
-          res.status(503).json({ error: 'Email delivery is not configured. Please email hello@hallaai.com directly.' });
+          res.status(503).json({ error: 'Email delivery is not configured. Please email ' + SUPPORT + ' directly.' });
           return;
         }
       } catch (error) {
         logger.error('[Audit] Failed to send Form 2 email', undefined, error instanceof Error ? error : new Error(String(error)));
-        res.status(502).json({ error: 'Could not deliver your answers. Please email hello@hallaai.com directly.' });
+        res.status(502).json({ error: 'Could not deliver your answers. Please email ' + SUPPORT + ' directly.' });
         return;
       }
       // A plain thank-you, so the client knows what happens next. The payment link comes later, once the audit is ready.
@@ -403,17 +406,17 @@ export function createPublicAuditRouter(): Router {
       }
       const p = checked.payload as LinkPayload;
       if (!isAuditCurrency(p.cur)) {
-        res.status(409).json({ error: 'We could not work out the currency for this payment. Please write to hello@hallaai.com.' });
+        res.status(409).json({ error: 'We could not work out the currency for this payment. Please write to ' + SUPPORT + '.' });
         return;
       }
       const price = auditPrices()[p.cur];
       if (price === undefined) {
-        res.status(409).json({ error: 'The audit price in your currency is not available yet. Please write to hello@hallaai.com and we will send an invoice.' });
+        res.status(409).json({ error: 'The audit price in your currency is not available yet. Please write to ' + SUPPORT + ' and we will send an invoice.' });
         return;
       }
       const stripe = stripeClient();
       if (!stripe) {
-        res.status(503).json({ error: 'Online payment is not set up yet. Please write to hello@hallaai.com.' });
+        res.status(503).json({ error: 'Online payment is not set up yet. Please write to ' + SUPPORT + '.' });
         return;
       }
       try {
@@ -421,7 +424,7 @@ export function createPublicAuditRouter(): Router {
         const session = await stripe.checkout.sessions.create({
           mode: 'payment',
           customer_email: p.email || undefined,
-          line_items: [{ quantity: 1, price_data: { currency: p.cur.toLowerCase(), unit_amount: minorUnits(p.cur, price), product_data: { name: 'Halla AI Opportunity Audit', description: `For ${p.company}` } }, ...(process.env.AUDIT_TAX_RATE_ID ? { tax_rates: [process.env.AUDIT_TAX_RATE_ID] } : {}) }],
+          line_items: [{ quantity: 1, price_data: { currency: p.cur.toLowerCase(), unit_amount: minorUnits(p.cur, price), product_data: { name: `${brand().name} Opportunity Audit`, description: `For ${p.company}` } }, ...(process.env.AUDIT_TAX_RATE_ID ? { tax_rates: [process.env.AUDIT_TAX_RATE_ID] } : {}) }],
           metadata,
           payment_intent_data: { metadata },
           success_url: `${SITE}/audit/paid`,
@@ -431,7 +434,7 @@ export function createPublicAuditRouter(): Router {
         res.json({ url: session.url });
       } catch (error) {
         logger.error('[Audit] Stripe checkout failed', undefined, error instanceof Error ? error : new Error(String(error)));
-        res.status(502).json({ error: 'We could not start the payment. Please try again, or write to hello@hallaai.com.' });
+        res.status(502).json({ error: 'We could not start the payment. Please try again, or write to ' + SUPPORT + '.' });
       }
     })
   );

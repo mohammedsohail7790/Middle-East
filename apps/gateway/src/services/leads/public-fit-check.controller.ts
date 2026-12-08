@@ -1,5 +1,6 @@
 import { Router } from 'express';
-import { asyncHandler, MiddlewareFactory } from '../../middleware/index.js';
+import { asyncHandler } from '../../middleware/error-handler.js';
+import { createRateLimit } from '../../middleware/rate-limit-factory.js';
 import { validate } from '../../middleware/validation.js';
 import { logger } from '../logger.js';
 import { escapeHtml, renderBrandedEmail, renderCallout, renderDetailList, renderQuote, renderSummaryStrip, stripToPlainText, type CalloutTone } from '../automation/email-template.js';
@@ -10,17 +11,19 @@ import { isAuditCurrency } from '../audit/audit-pricing.js';
 import { sendClientAuditMail, para } from '../audit/audit-client-mail.js';
 import { recordLead } from '../consultancy/lead-store.js';
 import { assessFit, parseDataLocations, BUDGET_ANSWERS, COMPANY_SIZES, COMPLIANCE_ANSWERS, COUNTRIES, DECIDER_ANSWERS, HOURS_ANSWERS, OFFICE_SIZES, QUOTE_CURRENCY, START_ANSWERS, VERDICT_LABEL, type FitInput } from './fit-check.js';
+import { brand, fromAddress } from '../brand.js';
+const SUPPORT = brand().supportEmail;
 
 // Public, unauthenticated endpoint: throttle per IP, like the diagnostic-call form.
-const fitCheckRateLimit = MiddlewareFactory.createRateLimit({
+const fitCheckRateLimit = createRateLimit({
   windowMs: 15 * 60 * 1000,
   max: 5,
-  message: 'Too many requests. Please try again later or email hello@hallaai.com directly.',
+  message: 'Too many requests. Please try again later or email ' + SUPPORT + ' directly.',
 });
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 // Who receives a fit check. FIT_CHECK_LEAD_EMAILS takes one or more addresses separated by commas (so Hk and the owner both get it); without it the diagnostic-call address is used.
-const LEAD_NOTIFICATION_TO = (process.env.FIT_CHECK_LEAD_EMAILS || process.env.CONSULT_LEAD_EMAIL || 'hello@hallaai.com')
+const LEAD_NOTIFICATION_TO = (process.env.FIT_CHECK_LEAD_EMAILS || process.env.CONSULT_LEAD_EMAIL || brand().supportEmail)
   .split(',')
   .map((address) => address.trim())
   .filter((address) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address));
@@ -75,9 +78,9 @@ const ROLE_LABEL: Record<string, string> = { owner: 'Owner or founder', manager:
 const DECIDER_LABEL: Record<string, string> = { yes: 'Yes', shared: 'Decides with others', no: 'No, gathering information' };
 const HOURS_LABEL: Record<string, string> = { 'under-5': 'Under 5', '5-20': '5 to 20', '20-50': '20 to 50', 'over-50': 'Over 50', unsure: 'Not sure' };
 const DATA_LABEL: Record<string, string> = { structured: 'In business software (CRM, ERP or shop)', spreadsheets: 'In spreadsheets', documents: 'In emails and digital documents', paper: 'On paper or in manual files', unsure: 'Not sure' };
-const COMPLIANCE_LABEL: Record<string, string> = { 'cloud-ok': 'No strict requirements (standard cloud is fine)', 'local-hosting': 'Must be hosted in the UAE/GCC', unsure: 'Not sure' };
+const COMPLIANCE_LABEL: Record<string, string> = { 'cloud-ok': 'No strict requirements (standard cloud is fine)', 'local-hosting': brand().id === 'klaros' ? 'Has specific data or hosting requirements' : 'Must be hosted in the UAE/GCC', unsure: 'Not sure' };
 const START_LABEL: Record<string, string> = { 'this-month': 'This month', '1-3-months': 'In 1 to 3 months', later: 'Later', exploring: 'Just exploring' };
-const BUDGET_LABEL: Record<string, string> = { 'under-5000': 'Under 5,000 AED', '5000-15000': '5,000 to 15,000 AED', '15000-60000': '15,000 to 60,000 AED', 'over-60000': 'Over 60,000 AED', unsure: 'Not sure yet' };
+const BUDGET_LABEL: Record<string, string> = { 'under-5000': 'Under 5,000 AED', '5000-15000': '5,000 to 15,000 AED', '15000-60000': '15,000 to 60,000 AED', 'over-60000': 'Over 60,000 AED', 'under-1500': 'Under $1,500', '1500-5000': '$1,500 to $5,000', '5000-20000': '$5,000 to $20,000', 'over-20000': 'Over $20,000', unsure: 'Not sure yet' };
 
 /**
  * Public (unauthenticated) endpoint for "Form 1", the short fit check on the Consultancy site (the second form is the paid audit questionnaire). No account exists yet; the only side effect is an email to us whose first lines
@@ -100,7 +103,7 @@ export function createPublicFitCheckRouter(): Router {
 
       if (!resend) {
         logger.error('[FitCheck] RESEND_API_KEY not configured, cannot deliver request');
-        res.status(503).json({ error: 'Email delivery is not configured. Please email hello@hallaai.com directly.' });
+        res.status(503).json({ error: 'Email delivery is not configured. Please email ' + SUPPORT + ' directly.' });
         return;
       }
 
@@ -195,7 +198,7 @@ export function createPublicFitCheckRouter(): Router {
 
       try {
         throwIfRejected(await resend.emails.send({
-          from: `Halla AI <${process.env.EMAIL_FROM || 'noreply@hallaai.com'}>`,
+          from: fromAddress(),
           to: LEAD_NOTIFICATION_TO,
           replyTo: b.email,
           subject: `New Fit Check — ${fit.verdict.toUpperCase()} — ${b.company}`,
@@ -204,7 +207,7 @@ export function createPublicFitCheckRouter(): Router {
         }));
       } catch (error) {
         logger.error('[FitCheck] Failed to send request email', undefined, error instanceof Error ? error : new Error(String(error)));
-        res.status(502).json({ error: 'Could not deliver your request. Please email hello@hallaai.com directly.' });
+        res.status(502).json({ error: 'Could not deliver your request. Please email ' + SUPPORT + ' directly.' });
         return;
       }
 

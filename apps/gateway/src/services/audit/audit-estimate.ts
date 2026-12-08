@@ -9,6 +9,8 @@
  * Rates and the buffer can be changed with environment variables, so a price change needs no code change.
  */
 
+import { brandFrom } from '../brand.js';
+
 export type Complexity = 'low' | 'medium' | 'high';
 
 export interface Assessment {
@@ -21,7 +23,7 @@ export interface Assessment {
   systems: 'cloud' | 'mixed' | 'legacy' | 'unknown';
   /** True when a person must review or approve steps, so an internal review screen is needed. */
   humanApproval: boolean;
-  /** The top of the client's stated budget in AED, or null when they gave none or it cannot be read. */
+  /** The top of the client's stated budget in the deployment's currency (AED for Halla, USD for Klaros), or null when they gave none or it cannot be read. */
   budgetMaxAed: number | null;
 }
 
@@ -40,6 +42,9 @@ export interface Rates {
 }
 
 export const DEFAULT_RATES: Rates = { tier1: 300, tier2: 475, tier3: 675, blended: 400, bufferPct: 0, roundTo: 500, hoursPerWeek: 25 };
+/** Klaros rates, in US dollars: about the Halla rates in dirhams divided by 3.67, rounded. The AUDIT_RATE_* settings still override each one. */
+export const KLAROS_RATES: Rates = { tier1: 80, tier2: 130, tier3: 185, blended: 110, bufferPct: 0, roundTo: 100, hoursPerWeek: 25 };
+const defaultRates = (env: NodeJS.ProcessEnv): Rates => (brandFrom(env).id === 'klaros' ? KLAROS_RATES : DEFAULT_RATES);
 
 const num = (v: string | undefined, fallback: number): number => {
   const n = Number(v);
@@ -47,14 +52,15 @@ const num = (v: string | undefined, fallback: number): number => {
 };
 
 export function ratesFromEnv(env: NodeJS.ProcessEnv = process.env): Rates {
+  const base = defaultRates(env);
   return {
-    tier1: num(env.AUDIT_RATE_TIER1_AED, DEFAULT_RATES.tier1),
-    tier2: num(env.AUDIT_RATE_TIER2_AED, DEFAULT_RATES.tier2),
-    tier3: num(env.AUDIT_RATE_TIER3_AED, DEFAULT_RATES.tier3),
-    blended: num(env.AUDIT_RATE_BLENDED_AED, DEFAULT_RATES.blended),
-    bufferPct: num(env.AUDIT_PRICE_BUFFER_PCT, DEFAULT_RATES.bufferPct),
-    roundTo: Math.max(1, num(env.AUDIT_PRICE_ROUND_TO_AED, DEFAULT_RATES.roundTo)),
-    hoursPerWeek: Math.max(1, num(env.AUDIT_BUILD_HOURS_PER_WEEK, DEFAULT_RATES.hoursPerWeek)),
+    tier1: num(env.AUDIT_RATE_TIER1_AED, base.tier1),
+    tier2: num(env.AUDIT_RATE_TIER2_AED, base.tier2),
+    tier3: num(env.AUDIT_RATE_TIER3_AED, base.tier3),
+    blended: num(env.AUDIT_RATE_BLENDED_AED, base.blended),
+    bufferPct: num(env.AUDIT_PRICE_BUFFER_PCT, base.bufferPct),
+    roundTo: Math.max(1, num(env.AUDIT_PRICE_ROUND_TO_AED, base.roundTo)),
+    hoursPerWeek: Math.max(1, num(env.AUDIT_BUILD_HOURS_PER_WEEK, base.hoursPerWeek)),
   };
 }
 
