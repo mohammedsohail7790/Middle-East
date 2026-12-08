@@ -6,12 +6,13 @@ import { PAGE_META } from "@/lib/marketing-page-meta";
 import { marketingMetadata, localizedMarketingMetadata } from "@/lib/marketing-metadata";
 import { extractPageHtml } from "@/lib/marketing-ssr";
 import { expandFaqMarkers } from "@/lib/marketing-faq";
+import { expandChromeMarkers } from "@/lib/marketing-chrome";
 import { pagePath } from "@/lib/marketing-routes";
 import { sitemapEntries } from "@/lib/marketing-sitemap";
 import robots, { AI_CRAWLERS } from "@/app/robots";
 
 const body = readFileSync(path.resolve(__dirname, "../../public/marketing-body.html"), "utf8");
-const expanded = expandFaqMarkers(body);
+const expanded = expandChromeMarkers(expandFaqMarkers(body));
 const pageIds = [...body.matchAll(/<div id="page-([a-z0-9-]+)"/g)].map((m) => m[1]);
 const text = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
 const h1s = (id: string) => [...extractPageHtml(expanded, id).matchAll(/<h1[\s>]/g)].length;

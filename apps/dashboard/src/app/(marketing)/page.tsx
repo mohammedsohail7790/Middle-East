@@ -5,6 +5,7 @@ import { localizedMarketingMetadata } from "@/lib/marketing-metadata";
 import MarketingSPA from "@/components/marketing/MarketingSPA";
 import { extractPageHtml } from "@/lib/marketing-ssr";
 import { expandFaqMarkers, faqEntriesForPage, faqJsonLd } from "@/lib/marketing-faq";
+import { expandChromeMarkers } from "@/lib/marketing-chrome";
 import { linkifySource, pageJsonLd } from "@/lib/marketing-seo";
 
 export const metadata: Metadata = localizedMarketingMetadata("consultancy", "/");
@@ -27,7 +28,7 @@ function getMarketingBodyHtml(): string {
 export default function HomePage() {
   const bodyHtml = getMarketingBodyHtml();
   const faqLd = faqJsonLd(faqEntriesForPage(bodyHtml, "consultancy"), "en");
-  const expanded = linkifySource(expandFaqMarkers(bodyHtml), "en");
+  const expanded = linkifySource(expandChromeMarkers(expandFaqMarkers(bodyHtml)), "en");
   return (
     <>
       {pageJsonLd("consultancy", "en").map((json, i) => (
