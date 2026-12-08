@@ -32,6 +32,7 @@ async function start(leadEmails: string | undefined) {
 
 afterEach(async () => {
   await new Promise((resolve) => server.close(resolve));
+  delete process.env.BRAND;
 });
 
 const post = (body: unknown) => fetch(base, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -56,5 +57,23 @@ describe('POST /public/consult-request recipients', () => {
     await post({ name: 'Aisha Khan', email: 'aisha@example.com', priority: 'General enquiry', notes: 'Hello' });
     expect(send.mock.calls[0][0].to).toEqual(['a@example.com', 'b@example.com']);
     expect(send.mock.calls[0][0].subject).toContain('New Contact Message');
+  });
+});
+
+describe('POST /public/consult-request wording', () => {
+  it('Halla keeps calling it a diagnostic call', async () => {
+    await start('a@example.com');
+    await post(request);
+    expect(send.mock.calls[0][0].subject).toBe('New Diagnostic Call Request — Khan Trading');
+  });
+
+  it('Klaros calls it Book a Call, in the subject and the body', async () => {
+    process.env.BRAND = 'klaros';
+    await start('a@example.com');
+    await post(request);
+    const mail = send.mock.calls[0][0];
+    expect(mail.subject).toBe('New Book a Call Request — Khan Trading');
+    expect(mail.html).toContain('wants to book a call');
+    expect(mail.html).not.toMatch(/diagnostic/i);
   });
 });

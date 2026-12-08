@@ -10,6 +10,11 @@ import { throwIfRejected } from '../email-delivery.js';
 import { brand, fromAddress } from '../brand.js';
 const SUPPORT = brand().supportEmail;
 
+/** What the team calls this request: Halla's is a "diagnostic call", Klaros's is "Book a Call". */
+const CALL_WORDING = brand().id === 'klaros'
+  ? { headline: 'A visitor asked to book a call', label: 'Book a Call', eyebrow: 'New Book a Call request', wants: 'wants to book a call', subject: 'New Book a Call Request' }
+  : { headline: 'A visitor asked for a free diagnostic call', label: 'Diagnostic call', eyebrow: 'New diagnostic call request', wants: 'wants a diagnostic call', subject: 'New Diagnostic Call Request' };
+
 // Public, unauthenticated endpoint — throttle per IP to prevent spam/cost-exhaustion abuse.
 const consultRequestRateLimit = createRateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
@@ -78,9 +83,9 @@ export function createPublicConsultRequestRouter(): Router {
         { label: 'Phone', value: phone || '—' },
         { label: 'Business', value: business || '—' },
       ];
-      const headline = isContactMessage ? 'A visitor sent a message from the website' : 'A visitor asked for a free diagnostic call';
+      const headline = isContactMessage ? 'A visitor sent a message from the website' : CALL_WORDING.headline;
       const bodyHtml =
-        renderCallout({ tone: 'info', label: isContactMessage ? 'Contact page' : 'Diagnostic call', headline, points: ['Reply within one working day.'] })
+        renderCallout({ tone: 'info', label: isContactMessage ? 'Contact page' : CALL_WORDING.label, headline, points: ['Reply within one working day.'] })
         + (isContactMessage ? '' : renderSummaryStrip([
           { label: 'Business', value: business || 'Not given' },
           { label: 'Main priority', value: priority || 'Not given' },
@@ -90,10 +95,10 @@ export function createPublicConsultRequestRouter(): Router {
         + renderDetailList(contactRows, 'Contact details');
 
       const html = renderBrandedEmail({
-        eyebrow: isContactMessage ? 'New contact message' : 'New diagnostic call request',
+        eyebrow: isContactMessage ? 'New contact message' : CALL_WORDING.eyebrow,
         title: isContactMessage
           ? `${name} sent a message`
-          : business ? `${business} wants a diagnostic call` : `${name} wants a diagnostic call`,
+          : business ? `${business} ${CALL_WORDING.wants}` : `${name} ${CALL_WORDING.wants}`,
         preheader: `${name}, ${email}${business ? `, ${business}` : ''}`,
         bodyHtml,
         ctaLabel: `Reply to ${name.split(/\s+/)[0]}`,
@@ -105,7 +110,7 @@ export function createPublicConsultRequestRouter(): Router {
           from: fromAddress(),
           to: LEAD_NOTIFICATION_TO,
           replyTo: email,
-          subject: isContactMessage ? `New Contact Message — ${name}` : `New Diagnostic Call Request — ${business || name}`,
+          subject: isContactMessage ? `New Contact Message — ${name}` : `${CALL_WORDING.subject} — ${business || name}`,
           html,
           text: stripToPlainText(html),
         }));
