@@ -3,6 +3,8 @@
  * ids, so a question cannot be added to one side and forgotten on the other. Questions the client cannot answer can be left blank.
  * The questions are Hk's (10 November 2026): six short sections, answered in the client's own words.
  */
+
+import { brand } from '../brand.js';
 export type QuestionType = 'text' | 'textarea' | 'select';
 
 export interface Question {
@@ -61,7 +63,7 @@ export const AUDIT_SECTIONS: Section[] = [
     title: 'D. Security, privacy and compliance',
     questions: [
       q('d_sensitive', 'Does this process involve sensitive or regulated data?', 'textarea', { hint: 'For example: customer financial records, health data, or passwords.' }),
-      q('d_rules', 'Are there any local data privacy laws, industry regulations or company policies we need to follow?', 'textarea', { hint: 'For example: UAE or KSA data regulations, or GDPR.' }),
+      q('d_rules', 'Are there any local data privacy laws, industry regulations or company policies we need to follow?', 'textarea', { hint: brand().id === 'klaros' ? 'For example: state privacy laws such as CCPA, or an industry rule such as SOC 2.' : 'For example: UAE or KSA data regulations, or GDPR.' }),
       q('d_region', 'Do you require user data to be encrypted or hosted in a specific geographic region?', 'textarea'),
     ],
   },
@@ -79,7 +81,7 @@ export const AUDIT_SECTIONS: Section[] = [
     questions: [
       q('f_sponsor', 'Who is the ultimate project sponsor or decision-maker for this build?', 'text'),
       q('f_deadline', 'What is your target go-live date or deadline for this project?', 'text'),
-      q('f_budget', 'What is your allocated budget range for this build?', 'text', { hint: 'For example: under AED 10k, AED 10k to 30k, or AED 30k and above.' }),
+      q('f_budget', 'What is your allocated budget range for this build?', 'text', { hint: brand().id === 'klaros' ? 'For example: under $3k, $3k to $10k, or $10k and above.' : 'For example: under AED 10k, AED 10k to 30k, or AED 30k and above.' }),
       q('f_other', 'Are there any other specific requirements, constraints or tools you want us to keep in mind?', 'textarea'),
     ],
   },

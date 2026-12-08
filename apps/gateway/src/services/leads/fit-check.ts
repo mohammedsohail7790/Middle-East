@@ -7,19 +7,23 @@
  * 5,000 AED (one week, credited toward the implementation if the client confirms within 30 days), so a budget below that is the main "not yet" signal. Every threshold is a named constant here.
  */
 
+import { brand } from '../brand.js';
+
 export const COMPANY_SIZES = ['1-5', '6-15', '16-50', '51-150', '150+'] as const;
 export const OFFICE_SIZES = ['1-5', '6-15', '16-50', '51+'] as const;
 export const DECIDER_ANSWERS = ['yes', 'shared', 'no'] as const;
 export const HOURS_ANSWERS = ['under-5', '5-20', '20-50', 'over-50', 'unsure'] as const;
 export const START_ANSWERS = ['this-month', '1-3-months', 'later', 'exploring'] as const;
 /** Bands in UAE dirhams. The audit is 5,000 AED and a build is 8,000 to 60,000 AED, so a first engagement is audit plus build: from about 13,000 AED. */
-export const BUDGET_ANSWERS = ['under-5000', '5000-15000', '15000-60000', 'over-60000', 'unsure'] as const;
+export const BUDGET_ANSWERS = ['under-5000', '5000-15000', '15000-60000', 'over-60000', 'unsure', 'under-1500', '1500-5000', '5000-20000', 'over-20000'] as const;
+/** The answers that mean the budget is below the audit price: under 5,000 AED for Halla, under $1,500 for Klaros. */
+const BELOW_AUDIT: Record<string, string> = { 'under-5000': 'under 5,000 AED', 'under-1500': 'under $1,500' };
 /** Where the information for the task lives today. Messy paper or "not sure" means clean-up work before any automation. */
 export const DATA_LOCATION_ANSWERS = ['structured', 'spreadsheets', 'documents', 'paper', 'unsure'] as const;
 /** Data privacy, local hosting or security rules the company must follow. "local-hosting" means UAE/GCC hosting, which we set up separately on request. */
 export const COMPLIANCE_ANSWERS = ['cloud-ok', 'local-hosting', 'unsure'] as const;
 /** GCC countries, and the currency we quote in for each. Anything else is quoted in US dollars. */
-export const COUNTRIES = ['United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Kuwait', 'Bahrain', 'Oman', 'Other'] as const;
+export const COUNTRIES = ['United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Kuwait', 'Bahrain', 'Oman', 'United States', 'Other'] as const;
 
 export const QUOTE_CURRENCY: Record<(typeof COUNTRIES)[number], string> = {
   'United Arab Emirates': 'AED',
@@ -28,6 +32,7 @@ export const QUOTE_CURRENCY: Record<(typeof COUNTRIES)[number], string> = {
   Kuwait: 'KWD',
   Bahrain: 'BHD',
   Oman: 'OMR',
+  'United States': 'USD',
   Other: 'USD',
 };
 
@@ -139,7 +144,9 @@ export function assessFit(input: FitInput): FitResult {
   }
 
   if (input.compliance === 'local-hosting') {
-    reasons.push('Hosting: must be hosted in the UAE/GCC. Standard setup runs outside the UAE; local hosting is set up separately on request.');
+    reasons.push(brand().id === 'klaros'
+      ? 'Hosting: has specific data or hosting requirements. Standard setup runs on US cloud infrastructure; anything else is scoped on the call.'
+      : 'Hosting: must be hosted in the UAE/GCC. Standard setup runs outside the UAE; local hosting is set up separately on request.');
     amber = true;
   } else if (input.compliance === 'unsure') {
     reasons.push('Hosting: not sure about data or hosting rules, so ask on the call.');
@@ -171,8 +178,8 @@ export function assessFit(input: FitInput): FitResult {
     reasons.push('Time lost: 5 hours a week or more.');
   }
 
-  if (input.budget === 'under-5000') {
-    reasons.push('Budget: under 5,000 AED, below the audit price.');
+  if (input.budget && BELOW_AUDIT[input.budget]) {
+    reasons.push(`Budget: ${BELOW_AUDIT[input.budget]}, below the audit price.`);
     bad++;
   } else if (!input.budget || input.budget === 'unsure') {
     reasons.push('Budget: not stated.');

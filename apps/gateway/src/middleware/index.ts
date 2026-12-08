@@ -1,9 +1,9 @@
-import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 import compression from 'compression';
 import morgan from 'morgan';
 
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { createRateLimit } from './rate-limit-factory.js';
 
 interface ApiResponse<T = any> {
   success: boolean;
@@ -124,18 +124,7 @@ export class MiddlewareFactory {
         skipSuccessfulRequests?: boolean;
         keyGenerator?: (req: any) => string;
     }) {
-        return rateLimit({
-            windowMs: options.windowMs,
-            max: options.max,
-            message: options.message || 'Too many requests',
-            skipSuccessfulRequests: options.skipSuccessfulRequests || false,
-            keyGenerator: options.keyGenerator || ((req: any) => {
-                const user = (req as any).user;
-                return user ? `user-${user.id}` : req.ip || 'unknown';
-            }),
-            standardHeaders: true,
-            legacyHeaders: false,
-        });
+        return createRateLimit(options);
     }
 
     // Authentication Middleware

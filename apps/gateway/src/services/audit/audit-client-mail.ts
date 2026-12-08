@@ -1,12 +1,13 @@
 import { Resend } from 'resend';
 import { throwIfRejected } from '../email-delivery.js';
 import { renderBrandedEmail, stripToPlainText } from '../automation/email-template.js';
+import { brand, fromAddress } from '../brand.js';
 
 /**
  * Mail to a client of the paid audit: the questionnaire link, the payment link and the confirmations. These are the only audit emails that go to the client; everything
  * else (answers, payments) goes to our own addresses through audit-mail.ts. Replies go to the team address.
  */
-const REPLY_TO = process.env.AUDIT_REPLY_TO || 'hello@hallaai.com';
+const REPLY_TO = process.env.AUDIT_REPLY_TO || brand().supportEmail;
 
 export async function sendClientAuditMail(opts: {
   to: string;
@@ -33,7 +34,7 @@ export async function sendClientAuditMail(opts: {
     preheader: opts.preheader,
   });
   throwIfRejected(await resend.emails.send({
-    from: `Halla AI <${process.env.EMAIL_FROM || 'noreply@hallaai.com'}>`,
+    from: fromAddress(),
     to: [opts.to],
     replyTo: REPLY_TO,
     subject: opts.subject,

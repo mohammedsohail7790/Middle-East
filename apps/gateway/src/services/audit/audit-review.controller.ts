@@ -1,5 +1,6 @@
 import express, { Router } from 'express';
-import { asyncHandler, MiddlewareFactory } from '../../middleware/index.js';
+import { asyncHandler } from '../../middleware/error-handler.js';
+import { createRateLimit } from '../../middleware/rate-limit-factory.js';
 import { logger } from '../logger.js';
 import { escapeHtml } from '../automation/email-template.js';
 import { verifyLink, type LinkPayload } from './signed-link.js';
@@ -8,14 +9,15 @@ import { approve, getAudit, saveEdits, type AuditRow } from './audit-store.js';
 import { sendPaymentLinkEmail } from './audit-payment-mail.js';
 import { handlePaid, sendTestCopy } from './audit-pipeline.js';
 import { ArabicFontMissingError, renderReportPdf } from './audit-report-pdf.js';
+import { brand } from '../brand.js';
 
 /**
  * The team's review page for one audit: read the AI draft, edit it, approve it. It is a plain HTML form (no scripts), opened from the "Draft audit ready" email.
  * The link is signed and expires (kind "review"), like every other audit link. Approving is what emails the client the payment link; after that the report is locked.
  * If the client has already paid by then, approving delivers the PDF at once.
  */
-const limit = MiddlewareFactory.createRateLimit({ windowMs: 15 * 60 * 1000, max: 60, message: 'Too many requests. Please try again later.' });
-const writeLimit = MiddlewareFactory.createRateLimit({ windowMs: 15 * 60 * 1000, max: 30, message: 'Too many requests. Please try again later.' });
+const limit = createRateLimit({ windowMs: 15 * 60 * 1000, max: 60, message: 'Too many requests. Please try again later.' });
+const writeLimit = createRateLimit({ windowMs: 15 * 60 * 1000, max: 30, message: 'Too many requests. Please try again later.' });
 
 const h = escapeHtml;
 const lines = (v: unknown): string[] => String(v ?? '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
@@ -100,8 +102,8 @@ export function renderReviewPage(row: AuditRow, token: string, notice?: { tone: 
     card(label('Summary') + area('summary', r.summary, 5, dis) + label('How things work today, one per line') + area('findings', r.findings.join('\n'), 4, dis)) +
     card('<b>Opportunities</b>' + opps) +
     card('<b>Roadmap</b>' + phases) +
-    card(label('Fixed fee (AED), shown to the client') + input('fee', String(r.investment.feeAed), dis, 'inputmode="numeric"') +
-      label('Smaller Phase 1 (AED), only when the budget is below the fee. Leave empty to omit') + input('phase1', r.investment.phase1Aed ? String(r.investment.phase1Aed) : '', dis, 'inputmode="numeric"') +
+    card(label(`Fixed fee (${brand().currency}), shown to the client`) + input('fee', String(r.investment.feeAed), dis, 'inputmode="numeric"') +
+      label(`Smaller Phase 1 (${brand().currency}), only when the budget is below the fee. Leave empty to omit`) + input('phase1', r.investment.phase1Aed ? String(r.investment.phase1Aed) : '', dis, 'inputmode="numeric"') +
       `<p style="margin:8px 0 0;font-size:12px;color:#5b6472">${r.investment.overBudget ? 'The client\'s stated budget is below this fee.' : 'The stated budget covers the fee, or none was given.'}</p>`) +
     card(label('Estimated time frame, in weeks (shown to the client)') +
       `<div style="display:flex;gap:12px;align-items:center"><div style="flex:1">${input('weeks_min', r.timeline ? String(r.timeline.weeksMin) : '', dis, 'inputmode="numeric" placeholder="From"')}</div><span>to</span><div style="flex:1">${input('weeks_max', r.timeline ? String(r.timeline.weeksMax) : '', dis, 'inputmode="numeric" placeholder="To"')}</div></div>` +

@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { forRtl, hasArabic } from './audit-bidi.js';
 import type { AuditReport } from './audit-report.js';
-import { priceText } from './audit-pricing.js';
+import { formatPrice, priceText } from './audit-pricing.js';
+import { brand } from '../brand.js';
 
 /**
  * The client's PDF. It shows the fixed fee and the three phases, never hours or rates (those are in report.internal, which is not printed here).
@@ -36,7 +37,7 @@ export class ArabicFontMissingError extends Error {
   }
 }
 
-const fmtAed = (n: number): string => `AED ${n.toLocaleString('en-US')}`;
+const fmtAed = (n: number): string => formatPrice(brand().currency, n);
 
 /** "1 week", "6 weeks"; in Arabic the noun changes with the number (واحد, أسبوعان, 3-10 أسابيع, 11+ أسبوعاً). */
 export function weeksText(n: number, lang: 'en' | 'ar'): string {
@@ -62,14 +63,14 @@ const COPY = {
     attention: 'Attention',
     date: 'Date',
     auditFee: 'Audit fee',
-    signatory: 'Halla AI',
+    signatory: brand().name,
     confidential: 'Confidential. Prepared for the named client only.',
     summary: '1. Executive Summary',
     findings: '2. Operational Diagnostics: How Things Work Today',
     considerations: '3. Key Assumptions & Risks',
     considerationsIntro: 'To keep this audit and the quote reliable, the following must be confirmed:',
     opportunities: '4. Identified Opportunities & Proposed Solutions',
-    opportunitiesIntro: 'Where Halla AI’s automation and AI consultancy can directly affect your bottom line.',
+    opportunitiesIntro: `Where ${brand().name}’s automation and AI consultancy can directly affect your bottom line.`,
     opportunity: 'Opportunity',
     problem: 'Today',
     solution: 'What we would build',
@@ -85,7 +86,7 @@ const COPY = {
     phase1: (n: string) => `Your stated budget is below the full scope. We recommend starting with a Phase 1 (Discovery & Architecture) engagement for ${n}, to confirm the technical approach before committing to the full build.`,
     credit: (fee: string | undefined, d: number) => `Audit fee credit: if you confirm the project within ${d} days of receiving this audit, ${fee ? `the ${fee}` : 'the'} audit fee is credited toward your implementation.`,
     nextSteps: 'Next steps',
-    footer: 'Halla AI · www.hallaai.com · hello@hallaai.com',
+    footer: `${brand().name} · www.${brand().domain} · ${brand().supportEmail}`,
     page: (n: number, t: number) => `Page ${n} of ${t}`,
   },
   ar: {
@@ -141,9 +142,9 @@ export async function renderReportPdf(report: AuditReport, env: NodeJS.ProcessEn
   const fonts = ar ? arabicFonts(env) : null;
   if (ar && !fonts) throw new ArabicFontMissingError();
   const t = COPY[report.lang];
-  const fee = priceText('AED', env);
+  const fee = priceText(brand().currency, env);
 
-  const doc = new PDFDocument({ size: 'A4', margins: { top: 64, bottom: 72, left: LEFT, right: LEFT }, bufferPages: true, info: { Title: `${t.cover}: ${report.company}`, Author: 'Halla AI' } });
+  const doc = new PDFDocument({ size: 'A4', margins: { top: 64, bottom: 72, left: LEFT, right: LEFT }, bufferPages: true, info: { Title: `${t.cover}: ${report.company}`, Author: brand().name } });
   const chunks: Buffer[] = [];
   doc.on('data', (c: Buffer) => chunks.push(c));
   const done = new Promise<Buffer>((resolve, reject) => {
@@ -164,7 +165,7 @@ export async function renderReportPdf(report: AuditReport, env: NodeJS.ProcessEn
   doc.page.margins.bottom = 0; // the cover has text below the usual bottom margin; without this pdfkit would add a page
   doc.rect(0, 0, 595.28, 841.89).fill(INK);
   doc.rect(LEFT, 150, 40, 3).fill(GOLD_LIGHT);
-  doc.font(bold).fontSize(13).fillColor(GOLD_LIGHT).text('HALLA AI', LEFT, 110, opts());
+  doc.font(bold).fontSize(13).fillColor(GOLD_LIGHT).text(brand().name.toUpperCase(), LEFT, 110, opts());
   doc.font(bold).fontSize(34).fillColor('#FFFFFF').text(vis(t.cover), LEFT, 185, opts({ lineGap: 4 }));
   doc.font(regular).fontSize(11).fillColor('#B9B4A6').text(vis(t.preparedFor.toUpperCase()), LEFT, 360, opts());
   doc.font(bold).fontSize(22).fillColor(GOLD_LIGHT).text(vis(report.company), LEFT, 378, opts());
@@ -179,7 +180,7 @@ export async function renderReportPdf(report: AuditReport, env: NodeJS.ProcessEn
   doc.moveTo(LEFT, 690).lineTo(LEFT + WIDTH, 690).lineWidth(0.6).strokeColor('#4a4d55').stroke();
   doc.font(regular).fontSize(9).fillColor('#B9B4A6').text(vis(t.preparedBy.toUpperCase()), LEFT, 702, opts());
   doc.font(bold).fontSize(14).fillColor('#FFFFFF').text(vis(t.signatory), LEFT, 716, opts());
-  doc.font(regular).fontSize(9.5).fillColor('#B9B4A6').text(vis('www.hallaai.com · hello@hallaai.com'), LEFT, 735, opts());
+  doc.font(regular).fontSize(9.5).fillColor('#B9B4A6').text(vis(`www.${brand().domain} · ${brand().supportEmail}`), LEFT, 735, opts());
   doc.font(regular).fontSize(8).fillColor('#8d8a80').text(vis(t.confidential), LEFT, 790, opts());
 
   // ---------- Content ----------

@@ -3,16 +3,25 @@
  * Hk set the other countries' prices (SAR 5,100, QAR 5,000, OMR 525, KWD 425, BHD 515); AUDIT_PRICES_JSON can still change any of them.
  * Set AUDIT_PRICES_JSON to override or add prices, for example {"AED":5000,"SAR":5100,"OMR":520}. Amounts are in whole currency units (decimals allowed).
  */
-export const AUDIT_CURRENCIES = ['AED', 'SAR', 'QAR', 'KWD', 'BHD', 'OMR'] as const;
+
+import { brandFrom } from '../brand.js';
+export const AUDIT_CURRENCIES = ['AED', 'SAR', 'QAR', 'KWD', 'BHD', 'OMR', 'USD'] as const;
 export type AuditCurrency = (typeof AUDIT_CURRENCIES)[number];
 
-const DEFAULT_PRICES: Partial<Record<AuditCurrency, number>> = { AED: 5000, SAR: 5100, QAR: 5000, OMR: 525, KWD: 425, BHD: 515 };
+const HALLA_PRICES: Partial<Record<AuditCurrency, number>> = { AED: 5000, SAR: 5100, QAR: 5000, OMR: 525, KWD: 425, BHD: 515 };
+
+/** The currencies this deployment sells the audit in: the six Gulf ones for Halla, US dollars for Klaros. */
+export function offeredCurrencies(env: NodeJS.ProcessEnv = process.env): readonly AuditCurrency[] {
+  return brandFrom(env).id === 'klaros' ? ['USD'] : ['AED', 'SAR', 'QAR', 'KWD', 'BHD', 'OMR'];
+}
+
+const defaultPrices = (env: NodeJS.ProcessEnv): Partial<Record<AuditCurrency, number>> => (brandFrom(env).id === 'klaros' ? { USD: brandFrom(env).auditFee } : { ...HALLA_PRICES });
 
 /** Currencies that Stripe counts in thousandths (three decimals). */
 const THREE_DECIMALS = new Set<string>(['KWD', 'BHD', 'OMR']);
 
 export function auditPrices(env: NodeJS.ProcessEnv = process.env): Partial<Record<AuditCurrency, number>> {
-  const prices: Partial<Record<AuditCurrency, number>> = { ...DEFAULT_PRICES };
+  const prices: Partial<Record<AuditCurrency, number>> = defaultPrices(env);
   const raw = env.AUDIT_PRICES_JSON;
   if (!raw) return prices;
   try {
@@ -27,8 +36,8 @@ export function auditPrices(env: NodeJS.ProcessEnv = process.env): Partial<Recor
   return prices;
 }
 
-export function isAuditCurrency(value: unknown): value is AuditCurrency {
-  return typeof value === 'string' && (AUDIT_CURRENCIES as readonly string[]).includes(value);
+export function isAuditCurrency(value: unknown, env: NodeJS.ProcessEnv = process.env): value is AuditCurrency {
+  return typeof value === 'string' && (offeredCurrencies(env) as readonly string[]).includes(value);
 }
 
 /** The amount Stripe expects: the smallest unit of the currency, as a whole number. For three-decimal currencies Stripe also needs the last digit to be zero. */
@@ -42,7 +51,7 @@ export function priceText(currency: AuditCurrency, env: NodeJS.ProcessEnv = proc
   const prices = auditPrices(env);
   const amount = prices[currency];
   if (amount === undefined) return undefined;
-  if (currency === 'AED') return formatPrice('AED', amount);
+  if (currency === 'AED' || currency === 'USD') return formatPrice(currency, amount);
   const aed = prices.AED;
   return aed === undefined ? formatPrice(currency, amount) : `${formatPrice(currency, amount)} (equivalent to ${formatPrice('AED', aed)})`;
 }
@@ -50,5 +59,5 @@ export function priceText(currency: AuditCurrency, env: NodeJS.ProcessEnv = proc
 export function formatPrice(currency: AuditCurrency, amount: number): string {
   const decimals = THREE_DECIMALS.has(currency) ? 3 : 2;
   const text = Number.isInteger(amount) ? amount.toLocaleString('en-US') : amount.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-  return `${currency} ${text}`;
+  return currency === 'USD' ? `$${text}` : `${currency} ${text}`;
 }

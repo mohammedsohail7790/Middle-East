@@ -1,13 +1,14 @@
 import { randomBytes } from 'node:crypto';
 import { signLink, type LinkPayload } from './signed-link.js';
 import { isAuditCurrency, type AuditCurrency } from './audit-pricing.js';
+import { gatewayUrl, siteUrl } from '../brand.js';
 
 /**
  * The private links of the audit, made by the server so the whole flow can run without anyone using the command-line script. Every link is signed with
  * AUDIT_LINK_SECRET, so without that setting no link can be made and the flow falls back to the manual way.
  */
-export const SITE = process.env.PUBLIC_SITE_URL || 'https://hallaai.com';
-const GATEWAY = process.env.GATEWAY_PUBLIC_URL || 'https://gateway.hallaai.com';
+export const SITE = siteUrl();
+const GATEWAY = gatewayUrl();
 
 export const APPROVE_DAYS = 14;
 export const QUESTIONNAIRE_DAYS = 30;

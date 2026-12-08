@@ -1,22 +1,25 @@
 import { Router } from 'express';
-import { asyncHandler, MiddlewareFactory } from '../../middleware/index.js';
+import { asyncHandler } from '../../middleware/error-handler.js';
+import { createRateLimit } from '../../middleware/rate-limit-factory.js';
 import { validate } from '../../middleware/validation.js';
 import { logger } from '../logger.js';
 import { renderBrandedEmail, renderCallout, renderDetailList, renderQuote, renderSummaryStrip, stripToPlainText } from '../automation/email-template.js';
 import { Resend } from 'resend';
 import { recordLead } from '../consultancy/lead-store.js';
 import { throwIfRejected } from '../email-delivery.js';
+import { brand, fromAddress } from '../brand.js';
+const SUPPORT = brand().supportEmail;
 
 // Public, unauthenticated endpoint — throttle per IP to prevent spam/cost-exhaustion abuse.
-const consultRequestRateLimit = MiddlewareFactory.createRateLimit({
+const consultRequestRateLimit = createRateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 5,
-  message: 'Too many requests. Please try again later or email hello@hallaai.com directly.',
+  message: 'Too many requests. Please try again later or email ' + SUPPORT + ' directly.',
 });
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 // CONSULT_LEAD_EMAIL takes one or more addresses separated by commas (so Hk and the owner both get the mail); Resend needs them as a list, not one text.
-const LEAD_NOTIFICATION_TO = (process.env.CONSULT_LEAD_EMAIL || 'hello@hallaai.com')
+const LEAD_NOTIFICATION_TO = (process.env.CONSULT_LEAD_EMAIL || brand().supportEmail)
   .split(',')
   .map((address) => address.trim())
   .filter((address) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address));
@@ -58,7 +61,7 @@ export function createPublicConsultRequestRouter(): Router {
       if (!resend) {
         logger.error('[ConsultRequest] RESEND_API_KEY not configured — cannot deliver lead');
         res.status(503).json({
-          error: 'Email delivery is not configured. Please email hello@hallaai.com directly.',
+          error: 'Email delivery is not configured. Please email ' + SUPPORT + ' directly.',
         });
         return;
       }
@@ -99,7 +102,7 @@ export function createPublicConsultRequestRouter(): Router {
 
       try {
         throwIfRejected(await resend.emails.send({
-          from: `Halla AI <${process.env.EMAIL_FROM || 'noreply@hallaai.com'}>`,
+          from: fromAddress(),
           to: LEAD_NOTIFICATION_TO,
           replyTo: email,
           subject: isContactMessage ? `New Contact Message — ${name}` : `New Diagnostic Call Request — ${business || name}`,
@@ -112,7 +115,7 @@ export function createPublicConsultRequestRouter(): Router {
           undefined,
           error instanceof Error ? error : new Error(String(error))
         );
-        res.status(502).json({ error: 'Could not deliver your request. Please email hello@hallaai.com directly.' });
+        res.status(502).json({ error: 'Could not deliver your request. Please email ' + SUPPORT + ' directly.' });
         return;
       }
 

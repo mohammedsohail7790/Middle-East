@@ -1,6 +1,8 @@
 import { AUDIT_SECTIONS } from './audit-form-definition.js';
 import { assembleReport, detectLang, isUsable, type AuditReport, type Lang, type RawDraft } from './audit-report.js';
 import { ratesFromEnv, type Assessment, type Quote, type Rates } from './audit-estimate.js';
+import { brand } from '../brand.js';
+import { formatPrice } from './audit-pricing.js';
 
 /**
  * The AI draft of an audit report. The model reads the client's answers and returns JSON: the words of the report and a few labelled facts (the Assessment).
@@ -31,13 +33,13 @@ export async function openAiJson(system: string, user: string, env: NodeJS.Proce
   return content;
 }
 
-export const SYSTEM_PROMPT = (lang: Lang): string => `You are a senior AI-systems consultant at Halla AI, a consultancy in the UAE that designs and builds AI automation for small and medium companies in the Gulf.
+export const SYSTEM_PROMPT = (lang: Lang): string => `You are a senior AI-systems consultant at ${brand().name}, ${brand().consultantIntro}.
 You are writing the draft of a paid Opportunity Audit for one client, using ONLY the questionnaire answers you are given. A colleague will review and edit your draft before the client sees it.
 
 Rules:
 - Write every piece of text in ${lang === 'ar' ? 'clear, professional Modern Standard Arabic suitable for Gulf business readers. Start every text field, every list item and every opportunity title with an Arabic word (for example "شركة Acme", never "Acme" first), because the PDF cannot lay out a line that starts with a Latin word' : 'clear, plain, professional English'}. Keep company and tool names as written.
 - Use only facts found in the answers. If something important is missing or unclear, do not guess: add a short line to "considerations" saying what must be confirmed.
-- This audit is worth AED 5,000 to the client, so it must read as expert work: name the client's real tools and steps, show where time or money leaks today, and make each opportunity concrete.
+- This audit is worth ${formatPrice(brand().currency, brand().auditFee)} to the client, so it must read as expert work: name the client's real tools and steps, show where time or money leaks today, and make each opportunity concrete.
 - NEVER write any price, fee, cost, budget figure or number of hours or days of work anywhere in the text. Prices are added later by our system.
 - Be specific to this client's own process and tools. No generic filler, no hype, no promises of exact savings. Describe the expected payoff in words (time saved, fewer errors, faster response).
 - Opportunities: 3 to 5, most valuable first. Each has a short title, the problem today, the proposed automation, and the payoff.
@@ -49,7 +51,7 @@ Also fill "assessment" with labelled facts read from the answers:
 - dataFormat: "structured", "mixed", "messy" or "unknown".
 - systems: "cloud" (cloud tools with accessible APIs), "mixed", "legacy" (older or on-premise systems) or "unknown".
 - humanApproval: true if a person must review or approve some steps.
-- budgetMaxAed: the top of the budget range they gave, as a plain number in AED, or null if none is given. "under AED 10k" means 10000.
+- budgetMaxAed: the top of the budget range they gave, as a plain number in ${brand().currency}, or null if none is given. ${brand().currency === 'USD' ? '"under $10k"' : '"under AED 10k"'} means 10000.
 
 Return one JSON object with exactly these keys: assessment, summary, findings, opportunities, phaseDeliverables, considerations, nextSteps.
 summary is 3 to 5 sentences: the client's situation today, the cost of it, and the phased automation approach, mentioning that a person keeps approval of critical steps where the answers say so.

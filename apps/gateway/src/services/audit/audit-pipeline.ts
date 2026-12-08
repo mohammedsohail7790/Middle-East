@@ -10,6 +10,8 @@ import { renderReportPdf } from './audit-report-pdf.js';
 import { getAudit, markDelivered, markDraftFailed, markPaid, saveDraft, saveSubmission, type AuditRow } from './audit-store.js';
 import type { LinkPayload } from './signed-link.js';
 import { markLeadStatusSafe } from '../consultancy/lead-store.js';
+import { brand } from '../brand.js';
+import { formatPrice } from './audit-pricing.js';
 
 /**
  * The automatic part of the paid audit, in two steps that run on their own:
@@ -31,7 +33,7 @@ export async function defaultDeps(): Promise<Deps> {
   return { pool, draft: draftAuditReport, teamMail: sendAuditMail, clientMail: sendClientAuditMail, renderPdf: renderReportPdf };
 }
 
-const money = (n: number) => `AED ${n.toLocaleString('en-US')}`;
+const money = (n: number) => formatPrice(brand().currency, n);
 
 async function safeTeamMail(deps: Deps, opts: Parameters<typeof sendAuditMail>[0]): Promise<void> {
   try {
@@ -52,7 +54,7 @@ export async function startDraft(p: LinkPayload, answers: Record<string, string>
   const lang = detectLang(answers);
   const link = { id: p.id, company: p.company, email: p.email, name: p.name, cur: p.cur };
   try {
-    await saveSubmission(deps.pool, { id: p.id, company: p.company, email: p.email, name: p.name, currency: p.cur ?? 'AED', lang, answers });
+    await saveSubmission(deps.pool, { id: p.id, company: p.company, email: p.email, name: p.name, currency: p.cur ?? brand().currency, lang, answers });
   } catch (error) {
     logger.error('[Audit] Could not save the answers', undefined, error instanceof Error ? error : new Error(String(error)));
     // The answers were already emailed to the team. Tell them the automatic report is off for this one and give them the manual button.
