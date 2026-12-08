@@ -8,6 +8,7 @@ import { localizedMarketingMetadata } from "@/lib/marketing-metadata";
 import { PAGE_META } from "@/lib/marketing-page-meta";
 import { extractPageHtml } from "@/lib/marketing-ssr";
 import { expandFaqMarkers, faqEntriesForPage, faqJsonLd } from "@/lib/marketing-faq";
+import { expandChromeMarkers } from "@/lib/marketing-chrome";
 import { linkifySource, pageJsonLd } from "@/lib/marketing-seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug?: string[] }> }): Promise<Metadata> {
@@ -52,7 +53,7 @@ export default async function MarketingCatchAllPage({
   const { lang, explicit } = splitLocale(path);
   // FAQPage data for exactly the questions this page shows, in the page's language (English unless the address is /ar/...).
   const faqLd = faqJsonLd(faqEntriesForPage(bodyHtml, pageId), lang);
-  const expanded = linkifySource(expandFaqMarkers(bodyHtml), lang);
+  const expanded = linkifySource(expandChromeMarkers(expandFaqMarkers(bodyHtml)), lang);
   return (
     <>
       {pageJsonLd(pageId, lang, descriptionFor(pageId)).map((json, i) => (

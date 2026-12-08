@@ -476,3 +476,33 @@ html[dir="rtl"] #marketing-spa-root h1.cx-h1.cx-h1-rx{font-size:clamp(1.76rem,1.
 #marketing-spa-root .cx-dark .cx-row h2{color:#F4EFE4}
 #marketing-spa-root .cx-related .cx-row h2 a{color:#121417;text-decoration:none;border-bottom:1px solid rgba(18,20,23,.3)}
 #marketing-spa-root .cx-related .cx-row h2 a:hover{border-bottom-color:#85631F;color:#85631F}
+
+/* ===== Footer v2 (built by src/lib/marketing-chrome.ts): call-to-action band, even columns, tidy legal strip ===== */
+html body #marketing-spa-root footer{padding:48px 0 28px;background:#f5f5f7}
+html body #marketing-spa-root footer .footer-cta{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin:0 0 44px;padding:28px 32px;border-radius:20px;background:var(--ink)}
+html body #marketing-spa-root footer .footer-cta h3{font-family:var(--font-display,inherit);margin:0 0 6px;font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+html body #marketing-spa-root footer .footer-cta p{margin:0;font-size:14px;line-height:1.55;max-width:560px}
+html body #marketing-spa-root footer .footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta h3,html body #marketing-spa-root footer .footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta h3 span{color:#fff!important;font-size:22px!important}
+html body #marketing-spa-root footer .footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta p,html body #marketing-spa-root footer .footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta p span{color:#d5d8dd!important;font-size:14px!important}
+html body #marketing-spa-root footer .footer-cta .btn{flex-shrink:0;padding:13px 26px;font-size:15px}
+html body footer .footer-grid{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(auto-fit,minmax(150px,1fr));gap:32px 28px;margin-bottom:36px;align-items:start}
+html body footer .footer-brand p{max-width:280px;margin:14px 0 0;line-height:1.6}
+html body footer .footer-col h5{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1d1d1f}
+html body footer .footer-col .flink{font-size:13px;padding:5px 0;line-height:1.4}
+html body footer .flink-accent{font-weight:600;color:var(--gold-text)!important}
+html body footer .footer-bottom{padding-top:24px;display:block}
+html body footer .footer-legal{max-width:none;display:grid;gap:6px;line-height:1.6}
+html[dir="rtl"] body footer .footer-cta{direction:rtl}
+@media (max-width:900px){
+  html body #marketing-spa-root footer .footer-cta{padding:22px 20px}
+  html body footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body footer .footer-brand{grid-column:1/-1}
+}
+
+/* ===== Header v2: the Book a Call button stays in the bar on tablets and large phones (it used to vanish with the menu), clearer keyboard focus ===== */
+@media (max-width:1250px) and (min-width:561px){
+  html body #marketing-spa-root nav .nav-actions #navPrimaryCta{display:inline-flex!important;align-items:center;padding:8px 16px;font-size:.82rem;white-space:nowrap}
+}
+html body #marketing-spa-root nav :is(.nav-link,.section-switch-btn,.lang-toggle button,.hamburger,.dropdown-link,.logo):focus-visible{outline:2px solid var(--gold-dark);outline-offset:2px;border-radius:999px}
+html body #marketing-spa-root nav .nav-link[aria-expanded="true"],html body #marketing-spa-root nav .nav-item:hover>.nav-link{background:rgba(18,20,23,.06)}
+html[dir="rtl"] body #marketing-spa-root nav .section-switch{margin-right:0;margin-left:8px}
