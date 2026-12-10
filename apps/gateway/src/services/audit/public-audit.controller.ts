@@ -420,7 +420,7 @@ export function createPublicAuditRouter(): Router {
         return;
       }
       try {
-        const metadata = { kind: 'audit', link_id: p.id, company: p.company.slice(0, 200) };
+        const metadata = { kind: 'audit', brand: brand().id, link_id: p.id, company: p.company.slice(0, 200) };
         const session = await stripe.checkout.sessions.create({
           mode: 'payment',
           customer_email: p.email || undefined,
@@ -440,6 +440,14 @@ export function createPublicAuditRouter(): Router {
   );
 
   return router;
+}
+
+/**
+ * Two brands can share one Stripe account, and Stripe sends every payment to every webhook endpoint on the account. So a payment is only handled by the gateway whose brand made it:
+ * the checkout is stamped with the brand, and a session with no stamp (made before the stamp existed) belongs to Halla.
+ */
+export function isOwnAuditSession(metadata: Record<string, string> | null | undefined): boolean {
+  return metadata?.kind === 'audit' && (metadata.brand ?? 'halla') === brand().id;
 }
 
 /**
@@ -467,7 +475,7 @@ export async function handleAuditStripeWebhook(req: any, res: any): Promise<void
   }
   if (event.type === 'checkout.session.completed') {
     const session = event.data.object as Stripe.Checkout.Session;
-    if (session.metadata?.kind === 'audit' && session.payment_status === 'paid') {
+    if (isOwnAuditSession(session.metadata) && session.payment_status === 'paid') {
       const cur = String(session.currency ?? '').toUpperCase();
       const paid = isAuditCurrency(cur) && session.amount_total != null ? formatPrice(cur, session.amount_total / (['KWD', 'BHD', 'OMR'].includes(cur) ? 1000 : 100)) : `${session.amount_total} ${cur}`;
       const rows = [
