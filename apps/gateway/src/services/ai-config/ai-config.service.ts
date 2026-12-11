@@ -322,7 +322,7 @@ export class AIConfigService {
       ) as Record<string, unknown>;
 
       if (transferIncoming !== undefined) {
-        await voiceDb.query(
+        const updateResult = await voiceDb.query(
           `update public.voice_tenants
            set voice_tone = coalesce($2, voice_tone),
                default_language = coalesce($3, default_language),
@@ -330,7 +330,8 @@ export class AIConfigService {
                transfer_phone_number = $5,
                metadata = coalesce(metadata, '{}'::jsonb) || ($6::text)::jsonb,
                updated_at = now()
-           where id = $1`,
+           where id = $1
+           returning transfer_phone_number`,
           [
             tenantId,
             saved.tone,
@@ -340,6 +341,11 @@ export class AIConfigService {
             asJsonbObject(metaPayload),
           ]
         );
+        console.log('[AI Config] voice_tenants transfer_phone_number update', {
+          tenantId,
+          rowCount: updateResult.rowCount,
+          persisted: updateResult.rows[0]?.transfer_phone_number,
+        });
       } else {
         await voiceDb.query(
           `update public.voice_tenants
@@ -353,7 +359,7 @@ export class AIConfigService {
         );
       }
     } catch (err) {
-      console.error('[AI Config] syncTenantVoiceSettings failed:', err);
+      console.error('[AI Config] syncTenantVoiceSettings failed:', { tenantId, err });
     }
   }
 
@@ -554,13 +560,17 @@ export class AIConfigService {
       if (typeof meta === 'string') {
         try { meta = JSON.parse(meta); } catch { meta = {}; }
       }
+      if (row.rows.length === 0) {
+        console.error('[AI Config] enrichConfigWithTenantMeta found no voice_tenants row', { tenantId });
+      }
       return {
         ...config,
         voiceId: config.voiceId || row.rows[0]?.voice_id,
         transferPhoneNumber: row.rows[0]?.transfer_phone_number || undefined,
         metadata: { capabilities: meta.capabilities },
       };
-    } catch {
+    } catch (err) {
+      console.error('[AI Config] enrichConfigWithTenantMeta failed:', { tenantId, err });
       return config;
     }
   }
