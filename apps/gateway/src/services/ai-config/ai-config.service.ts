@@ -562,6 +562,11 @@ export class AIConfigService {
       }
       if (row.rows.length === 0) {
         console.error('[AI Config] enrichConfigWithTenantMeta found no voice_tenants row', { tenantId });
+      } else {
+        console.log('[AI Config] enrichConfigWithTenantMeta read', {
+          tenantId,
+          transferPhoneNumber: row.rows[0]?.transfer_phone_number,
+        });
       }
       return {
         ...config,
