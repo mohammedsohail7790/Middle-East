@@ -258,7 +258,11 @@ export class AIConfigService {
         console.error('[AI Config] Cache invalidation failed:', cacheErr);
       }
 
-      return mapped;
+      // ai_agent_configs has no transfer_phone_number / voice_tenants-sourced columns, so the
+      // bare upsert result is missing them. Both the PUT response and the websocket broadcast
+      // use this return value — leaving it unenriched clobbers the just-saved transfer number
+      // back to blank on every client subscribed to AI_CONFIG_WS_BROADCAST, including the saver.
+      return await this.enrichConfigWithTenantMeta(tenantId, mapped);
     } catch (error: unknown) {
       const pgCode = (error as { code?: string })?.code;
       const message = error instanceof Error ? error.message : String(error);
@@ -322,7 +326,7 @@ export class AIConfigService {
       ) as Record<string, unknown>;
 
       if (transferIncoming !== undefined) {
-        const updateResult = await voiceDb.query(
+        await voiceDb.query(
           `update public.voice_tenants
            set voice_tone = coalesce($2, voice_tone),
                default_language = coalesce($3, default_language),
@@ -330,8 +334,7 @@ export class AIConfigService {
                transfer_phone_number = $5,
                metadata = coalesce(metadata, '{}'::jsonb) || ($6::text)::jsonb,
                updated_at = now()
-           where id = $1
-           returning transfer_phone_number`,
+           where id = $1`,
           [
             tenantId,
             saved.tone,
@@ -341,11 +344,6 @@ export class AIConfigService {
             asJsonbObject(metaPayload),
           ]
         );
-        console.log('[AI Config] voice_tenants transfer_phone_number update', {
-          tenantId,
-          rowCount: updateResult.rowCount,
-          persisted: updateResult.rows[0]?.transfer_phone_number,
-        });
       } else {
         await voiceDb.query(
           `update public.voice_tenants
@@ -562,11 +560,6 @@ export class AIConfigService {
       }
       if (row.rows.length === 0) {
         console.error('[AI Config] enrichConfigWithTenantMeta found no voice_tenants row', { tenantId });
-      } else {
-        console.log('[AI Config] enrichConfigWithTenantMeta read', {
-          tenantId,
-          transferPhoneNumber: row.rows[0]?.transfer_phone_number,
-        });
       }
       return {
         ...config,
