@@ -70,6 +70,8 @@ export class PhoneProvisioningService {
    * Search for available Twilio numbers by area code.
    * Tries voice + SMS first, then voice only, then no capability filter, because a number only has to take calls for the receptionist.
    * Every attempt is logged with its result count so an empty answer can be told apart from a Twilio error.
+   * Some Twilio accounts are restricted from buying local numbers (a Twilio-side hold, independent of funds)
+   * even though toll-free purchasing still works, so local area codes that come back empty fall back to toll-free.
    */
   async searchAvailable(
     areaCode: string,
@@ -81,47 +83,67 @@ export class PhoneProvisioningService {
       throw new Error('Area code must be exactly 3 digits');
     }
 
-    const attempts: Array<{ label: string; filter: Record<string, boolean> }> = [
+    const toAvailableNumbers = (available: any[]): AvailableNumber[] =>
+      available.map((num) => {
+        const caps = num.capabilities ?? {};
+        const voice = Boolean(caps.voice ?? num.voice ?? true);
+        const sms = Boolean(caps.sms ?? num.sms ?? false);
+        const mms = Boolean(caps.mms ?? num.mms ?? false);
+        const capabilities = [voice && 'voice', sms && 'sms', mms && 'mms'].filter(Boolean) as string[];
+        return {
+          phoneNumber: num.phoneNumber,
+          friendlyName: num.friendlyName,
+          region: [num.locality, num.region].filter(Boolean).join(', ') || undefined,
+          voice,
+          sms,
+          mms,
+          capabilities,
+          monthlyCost: 1.15,
+          cost: 1.15,
+        };
+      });
+
+    const localAttempts: Array<{ label: string; filter: Record<string, boolean> }> = [
       { label: 'voice+sms', filter: { voiceEnabled: true, smsEnabled: true } },
       { label: 'voice', filter: { voiceEnabled: true } },
       { label: 'any', filter: {} },
     ];
 
-    for (const attempt of attempts) {
+    for (const attempt of localAttempts) {
       try {
         const available = await client.availablePhoneNumbers('US').local.list({
           areaCode: cleanAreaCode as unknown as number,
           limit: limit as unknown as number,
           ...attempt.filter,
         } as any);
-        logger.info('Twilio number search', { areaCode: cleanAreaCode, filter: attempt.label, count: available.length });
+        logger.info('Twilio number search', { areaCode: cleanAreaCode, type: 'local', filter: attempt.label, count: available.length });
         if (available.length > 0) {
-          return available.map((num) => {
-            const caps = (num as any).capabilities ?? {};
-            const voice = Boolean(caps.voice ?? (num as any).voice ?? true);
-            const sms = Boolean(caps.sms ?? (num as any).sms ?? false);
-            const mms = Boolean(caps.mms ?? (num as any).mms ?? false);
-            const capabilities = [voice && 'voice', sms && 'sms', mms && 'mms'].filter(Boolean) as string[];
-            return {
-              phoneNumber: num.phoneNumber,
-              friendlyName: num.friendlyName,
-              region: [(num as any).locality, (num as any).region].filter(Boolean).join(', ') || undefined,
-              voice,
-              sms,
-              mms,
-              capabilities,
-              monthlyCost: 1.15,
-              cost: 1.15,
-            };
-          });
+          return toAvailableNumbers(available);
         }
       } catch (error) {
         // A Twilio error is not the same as "no numbers": log it in full and tell the caller what happened.
         const detail = error instanceof Error ? error.message : String(error);
-        logger.error('Twilio number search failed', { areaCode: cleanAreaCode, filter: attempt.label, error: detail, code: (error as any)?.code, status: (error as any)?.status });
+        logger.error('Twilio number search failed', { areaCode: cleanAreaCode, type: 'local', filter: attempt.label, error: detail, code: (error as any)?.code, status: (error as any)?.status });
         throw new Error(`Twilio could not search for numbers right now (${(error as any)?.code ?? 'error'}). Please try again or contact support.`);
       }
     }
+
+    // Local came back empty on every filter: some accounts can only buy toll-free (no area code to match on).
+    try {
+      const tollFree = await client.availablePhoneNumbers('US').tollFree.list({
+        voiceEnabled: true,
+        limit: limit as unknown as number,
+      } as any);
+      logger.info('Twilio number search', { areaCode: cleanAreaCode, type: 'tollfree', filter: 'voice', count: tollFree.length });
+      if (tollFree.length > 0) {
+        return toAvailableNumbers(tollFree);
+      }
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      logger.error('Twilio number search failed', { areaCode: cleanAreaCode, type: 'tollfree', filter: 'voice', error: detail, code: (error as any)?.code, status: (error as any)?.status });
+      throw new Error(`Twilio could not search for numbers right now (${(error as any)?.code ?? 'error'}). Please try again or contact support.`);
+    }
+
     return [];
   }
 
