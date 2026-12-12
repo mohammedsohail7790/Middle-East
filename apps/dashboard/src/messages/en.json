@@ -869,7 +869,7 @@
       "voiceRoutingSaved": "Voice & routing saved.",
       "voiceRoutingLoadFailed": "Failed to load voice & routing settings",
       "voiceRoutingSaveFailed": "Failed to save voice & routing settings",
-      "voiceRoutingDesc": "Language, timezone, tone, and transfer number for live calls.",
+      "voiceRoutingDesc": "Timezone for scheduling and business hours.",
       "saveVoiceRouting": "Save voice & routing",
       "greetingHint": "Used on the next incoming call after you save. Leave blank for the default greeting.",
       "greetingPlaceholder": "Thanks for calling. This is {name}. How can I help you today?",
