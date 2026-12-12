@@ -1,13 +1,20 @@
 import { describe, expect, it, vi } from 'vitest';
 import { PhoneProvisioningService } from '../../../apps/gateway/src/services/phone-provisioning/phoneProvisioning.service';
 
-function clientReturning(results: Array<unknown[] | Error>) {
+function clientReturning(results: Array<unknown[] | Error>, tollFreeResults: unknown[] | Error = []) {
   const list = vi.fn();
   for (const r of results) {
     if (r instanceof Error) list.mockRejectedValueOnce(r);
     else list.mockResolvedValueOnce(r);
   }
-  return { client: { availablePhoneNumbers: () => ({ local: { list } }) } as never, list };
+  const tollFreeList = vi.fn();
+  if (tollFreeResults instanceof Error) tollFreeList.mockRejectedValueOnce(tollFreeResults);
+  else tollFreeList.mockResolvedValueOnce(tollFreeResults);
+  return {
+    client: { availablePhoneNumbers: () => ({ local: { list }, tollFree: { list: tollFreeList } }) } as never,
+    list,
+    tollFreeList,
+  };
 }
 
 const NUM = { phoneNumber: '+19785197879', friendlyName: '(978) 519-7879', locality: 'Lowell', region: 'MA', capabilities: { voice: true, sms: true, mms: true } };
@@ -35,9 +42,17 @@ describe('phone number search', () => {
     expect(list.mock.calls[2][0].voiceEnabled).toBeUndefined();
   });
 
-  it('returns an empty list only when every attempt is empty', async () => {
-    const { client } = clientReturning([[], [], []]);
+  it('returns an empty list only when every attempt, local and toll-free, is empty', async () => {
+    const { client, tollFreeList } = clientReturning([[], [], []], []);
     expect(await svc.searchAvailable('415', 10, client)).toEqual([]);
+    expect(tollFreeList).toHaveBeenCalledTimes(1);
+  });
+
+  it('falls back to toll-free when local search is empty on every filter', async () => {
+    const { client } = clientReturning([[], [], []], [NUM]);
+    const out = await svc.searchAvailable('415', 10, client);
+    expect(out).toHaveLength(1);
+    expect(out[0].phoneNumber).toBe('+19785197879');
   });
 
   it('reports a Twilio error as an error, not as "no numbers"', async () => {
