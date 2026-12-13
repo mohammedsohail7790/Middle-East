@@ -24,7 +24,7 @@ export function PricingTable({ plans }: { plans: PricingPlan[] }) {
               {plan.name}
             </h3>
             <p className="mt-2 text-3xl font-bold text-foreground">
-              ${plan.price}
+              AED {plan.price}
               <span className="text-base font-medium text-foreground-secondary">{plan.priceSuffix}</span>
             </p>
             <p className="mt-1 text-xs text-foreground-secondary">{plan.minutesLabel}</p>
