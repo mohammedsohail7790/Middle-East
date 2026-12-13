@@ -86,9 +86,9 @@ test.describe('marketing hero design previews', () => {
 
   test('ROI calculator recomputes when inputs change', async ({ page, consoleErrors }) => {
     await page.goto('/design-preview/receptionist/pricing', { waitUntil: 'load' });
-    await expect(page.getByText('$3,000')).toBeVisible();
+    await expect(page.getByText('AED 3,000')).toBeVisible();
     await page.getByLabel('Monthly Calls You Currently Miss').fill('40');
-    await expect(page.getByText('$6,000')).toBeVisible();
+    await expect(page.getByText('AED 6,000')).toBeVisible();
     await expect(page.locator('canvas')).toHaveCount(0);
     expect(consoleErrors).toEqual([]);
   });

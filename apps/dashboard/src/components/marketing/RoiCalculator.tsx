@@ -7,14 +7,14 @@ import { Button } from "@/components/ui/button";
 import { ROI_PLAN_OPTIONS } from "@/content/pricing";
 
 function formatCurrency(value: number): string {
-  return "$" + Math.round(value).toLocaleString("en-US");
+  return "AED " + Math.round(value).toLocaleString("en-US");
 }
 
 export function RoiCalculator() {
   const [missedCalls, setMissedCalls] = useState(20);
   const [jobValue, setJobValue] = useState(500);
   const [conversionRate, setConversionRate] = useState(30);
-  const [plan, setPlan] = useState(149);
+  const [plan, setPlan] = useState(550);
 
   const monthly = Math.round(missedCalls * (conversionRate / 100) * jobValue);
   const annual = monthly * 12;
@@ -39,10 +39,10 @@ export function RoiCalculator() {
         </label>
 
         <label className="flex flex-col gap-1.5 text-sm text-foreground-secondary">
-          Average Job / Sale Value ($)
+          Average Job / Sale Value (AED)
           <input
             type="number"
-            aria-label="Average Job / Sale Value ($)"
+            aria-label="Average Job / Sale Value (AED)"
             value={jobValue}
             onChange={(e) => setJobValue(Number(e.target.value) || 0)}
             className="rounded-lg border border-border bg-card px-3 py-2 text-foreground"

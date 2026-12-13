@@ -8,6 +8,7 @@ import Stripe from 'stripe';
 import { createRedisClient } from '../redis-connection.js';
 import { logger } from '../logger.js';
 import { pool } from '../db/pool.js';
+import { brand } from '../brand.js';
 import { BillingNotConfiguredError } from './billing-errors.js';
 import {
   type BillingInterval,
@@ -16,9 +17,25 @@ import {
   isStripeConfigured,
   parsePlanKey,
   resolveSubscriptionPriceId,
+  subscriptionCurrency,
   validateStripeBillingConfig,
   warmStripePriceCache,
 } from './stripe-catalog.js';
+
+/** Display price and overage rate per plan, in this deployment's currency (AED for Halla, USD for Klaros). Stripe's actual charge comes from the resolved Price object, not from these numbers. */
+const PLAN_AMOUNTS: Record<'usd' | 'aed', Record<PlanKey, { price: number; overageRate: number }>> = {
+  usd: {
+    essential: { price: 39, overageRate: 0.2 },
+    professional: { price: 149, overageRate: 0.15 },
+    enterprise: { price: 499, overageRate: 0.1 },
+  },
+  aed: {
+    essential: { price: 150, overageRate: 0.4 },
+    professional: { price: 550, overageRate: 0.4 },
+    enterprise: { price: 1850, overageRate: 0.4 },
+  },
+};
+const planAmounts = PLAN_AMOUNTS[brand().currency.toLowerCase() === 'aed' ? 'aed' : 'usd'];
 
 /** DB legacy constraint used British `cancelled`; Stripe and dashboard use `canceled`. */
 function normalizeSubscriptionStatusForApi(status: string): Subscription['status'] {
@@ -121,8 +138,8 @@ export const PLANS: Record<string, PlanDefinition> = {
   essential: {
     name: 'Essential',
     key: 'essential',
-    price: 39,
-    overageRate: 0.20,
+    price: planAmounts.essential.price,
+    overageRate: planAmounts.essential.overageRate,
     includedMinutes: 250,
     estimatedCalls: 100,
     features: {
@@ -159,8 +176,8 @@ export const PLANS: Record<string, PlanDefinition> = {
   professional: {
     name: 'Professional',
     key: 'professional',
-    price: 149,
-    overageRate: 0.15,
+    price: planAmounts.professional.price,
+    overageRate: planAmounts.professional.overageRate,
     includedMinutes: 750,
     estimatedCalls: 300,
     badge: 'Most Popular',
@@ -198,8 +215,8 @@ export const PLANS: Record<string, PlanDefinition> = {
   enterprise: {
     name: 'Enterprise',
     key: 'enterprise',
-    price: 499,
-    overageRate: 0.10,
+    price: planAmounts.enterprise.price,
+    overageRate: planAmounts.enterprise.overageRate,
     includedMinutes: 4000,
     estimatedCalls: 1600,
     features: {
@@ -1029,8 +1046,8 @@ export class BillingService {
         await requireStripe().invoiceItems.create({
           customer: sub.stripeCustomerId,
           amount: Math.round(overage.overageCost * 100),
-          currency: 'usd',
-          description: `Overage charge: ${overage.overageMinutes} minutes at $${PLANS[sub.plan].overageRate}/min`,
+          currency: subscriptionCurrency(),
+          description: `Overage charge: ${overage.overageMinutes} minutes at ${brand().currency} ${PLANS[sub.plan].overageRate}/min`,
           metadata: { tenantId, type: 'overage' },
         });
       }
@@ -1529,10 +1546,10 @@ export class BillingService {
         key: plan.key,
         price: monthlyAmount,
         pricing: {
-          monthly: { amount: monthlyAmount, currency: 'usd', interval: 'month' as const },
+          monthly: { amount: monthlyAmount, currency: subscriptionCurrency(), interval: 'month' as const },
           annual: {
             amount: annualAmount ?? Math.round(monthlyAmount * 10),
-            currency: 'usd',
+            currency: subscriptionCurrency(),
             interval: 'year' as const,
             estimated: annualAmount == null,
           },

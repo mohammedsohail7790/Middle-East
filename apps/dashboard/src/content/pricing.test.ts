@@ -6,7 +6,7 @@ import { ANNUAL_SAVINGS_ROWS, FEATURE_COMPARISON_ROWS, PRICING_PLANS, ROI_PLAN_O
 describe("pricing content", () => {
   it("has 3 pricing plans with the exact production prices", () => {
     const prices = PRICING_PLANS.map((p) => p.price).sort((a, b) => a - b);
-    expect(prices).toEqual([39, 149, 499]);
+    expect(prices).toEqual([150, 550, 1850]);
   });
 
   it("marks exactly one plan as popular", () => {
@@ -37,8 +37,8 @@ describe("pricing content", () => {
 
   it("has exactly 2 ROI plan options matching production's calculator", () => {
     expect(ROI_PLAN_OPTIONS).toEqual([
-      { label: "Essential — $39/mo", value: 39 },
-      { label: "Professional — $149/mo", value: 149 },
+      { label: "Essential — AED 150/mo", value: 150 },
+      { label: "Professional — AED 550/mo", value: 550 },
     ]);
   });
 });

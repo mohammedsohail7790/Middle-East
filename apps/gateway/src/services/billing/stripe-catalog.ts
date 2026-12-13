@@ -3,7 +3,13 @@
  */
 import Stripe from 'stripe';
 import { logger } from '../logger.js';
+import { brand } from '../brand.js';
 import { BillingNotConfiguredError } from './billing-errors.js';
+
+/** The Stripe currency code subscriptions are sold in on this deployment: 'aed' for Halla, 'usd' for Klaros. */
+export function subscriptionCurrency(): string {
+  return brand().currency.toLowerCase();
+}
 
 export type PlanKey = 'essential' | 'professional' | 'enterprise';
 export type BillingInterval = 'monthly' | 'annual';
@@ -97,8 +103,15 @@ export function isPlanPurchasable(plan: PlanKey): boolean {
   return (['monthly', 'annual'] as BillingInterval[]).some((i) => !!getDirectPriceId(plan, i) || !!envTrim(PRODUCT_ENV[plan][i]));
 }
 
+/** Non-USD deployments look for a currency-suffixed override first (e.g. STRIPE_ESSENTIAL_PRICE_ID_AED), so a USD-only env var set up before multi-currency never needs to change. */
 function getDirectPriceId(plan: PlanKey, interval: BillingInterval): string | null {
-  const id = envTrim(PRICE_ENV[plan][interval]);
+  const baseName = PRICE_ENV[plan][interval];
+  const currency = subscriptionCurrency();
+  if (currency !== 'usd') {
+    const suffixed = envTrim(`${baseName}_${currency.toUpperCase()}`);
+    if (suffixed && !PLACEHOLDER_PRICE.test(suffixed)) return suffixed;
+  }
+  const id = envTrim(baseName);
   if (!id || PLACEHOLDER_PRICE.test(id)) return null;
   return id;
 }
@@ -123,7 +136,8 @@ export async function resolveSubscriptionPriceId(
     throw new BillingNotConfiguredError(`The ${plan} plan is not on sale yet. Contact sales.`);
   }
 
-  const cacheKey = `${plan}:${interval}`;
+  const currency = subscriptionCurrency();
+  const cacheKey = `${plan}:${interval}:${currency}`;
   const cached = priceCache.get(cacheKey);
   if (cached && Date.now() < cached.expiresAt) {
     return { priceId: cached.priceId, unitAmountCents: cached.unitAmount };
@@ -138,7 +152,7 @@ export async function resolveSubscriptionPriceId(
   const wantInterval = stripeInterval(interval);
   const prices = await stripe.prices.list({ product: productId, active: true, limit: 24 });
 
-  const recurring = prices.data.filter((p) => p.type === 'recurring' && p.recurring);
+  const recurring = prices.data.filter((p) => p.type === 'recurring' && p.recurring && p.currency === currency);
   const match =
     recurring.find((p) => p.recurring?.interval === wantInterval) ||
     recurring.find((p) => p.recurring?.interval_count === 1) ||
@@ -146,8 +160,8 @@ export async function resolveSubscriptionPriceId(
 
   if (!match?.id) {
     throw new Error(
-      `No active ${interval} price found for Stripe product ${productId} (${plan}). ` +
-        `Create a recurring price in Stripe or set ${PRICE_ENV[plan][interval]}.`
+      `No active ${interval} ${currency.toUpperCase()} price found for Stripe product ${productId} (${plan}). ` +
+        `Create a recurring ${currency.toUpperCase()} price in Stripe or set ${PRICE_ENV[plan][interval]}${currency !== 'usd' ? `_${currency.toUpperCase()}` : ''}.`
     );
   }
 

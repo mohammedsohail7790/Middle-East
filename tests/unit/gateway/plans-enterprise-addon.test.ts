@@ -1,6 +1,6 @@
 /**
  * What the pricing table promises, as the gateway enforces it: an Enterprise plan with its own limits, a choice of voices only from Professional,
- * advanced analytics only on Enterprise (and in the trial), and the $39 WhatsApp add-on. Stripe and the database are stubs, so this proves the gateway's
+ * advanced analytics only on Enterprise (and in the trial), and the WhatsApp add-on. Stripe and the database are stubs, so this proves the gateway's
  * decisions, not what Stripe or a real tenant would do.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -50,8 +50,8 @@ afterEach(() => {
 });
 
 describe('the Enterprise plan', () => {
-  it('matches the pricing table: $499, 4,000 minutes, $0.10 extra, 20 numbers, an SLA', () => {
-    expect(PLANS.enterprise).toMatchObject({ key: 'enterprise', price: 499, includedMinutes: 4000, overageRate: 0.1 });
+  it('matches the pricing table: AED 1,850, 4,000 minutes, AED 0.40 extra, 20 numbers, an SLA', () => {
+    expect(PLANS.enterprise).toMatchObject({ key: 'enterprise', price: 1850, includedMinutes: 4000, overageRate: 0.4 });
     expect(PLANS.enterprise.features.sla).toBe(true);
     expect(PLAN_FEATURES.enterprise).toMatchObject({ includedMinutes: 4000, maxPhoneNumbers: 20, sla: true, apiAccess: true });
     expect(getMaxPhoneNumbers('enterprise')).toBe(20);
@@ -62,8 +62,8 @@ describe('the Enterprise plan', () => {
     expect(getMaxPhoneNumbers('essential')).toBe(1);
     expect(getMaxPhoneNumbers('professional')).toBe(3);
     expect(getMaxPhoneNumbers('professional', 'trialing')).toBe(3);
-    expect(PLANS.professional.price).toBe(149);
-    expect(PLANS.essential.price).toBe(39);
+    expect(PLANS.professional.price).toBe(550);
+    expect(PLANS.essential.price).toBe(150);
   });
 
   it('ranks above Professional', async () => {

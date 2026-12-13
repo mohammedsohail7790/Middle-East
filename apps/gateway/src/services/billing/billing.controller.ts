@@ -5,7 +5,7 @@
  */
 
 import { billingService, PLANS, whatsappAddonPriceId, isWhatsAppAddonEnforced } from './billing.service.js';
-import { parseBillingInterval, isStripeConfigured } from './stripe-catalog.js';
+import { parseBillingInterval, isStripeConfigured, subscriptionCurrency } from './stripe-catalog.js';
 import { BillingNotConfiguredError } from './billing-errors.js';
 import { trialManager } from './trial.service.js';
 import { asyncHandler } from '../../middleware/index.js';
@@ -360,7 +360,7 @@ export function createBillingRouter(): Router {
         return res.status(503).json({ success: false, error: 'Billing not configured — STRIPE_SECRET_KEY missing' });
       }
 
-      const { amount = 0, currency = 'usd' } = req.body;
+      const { amount = 0, currency = subscriptionCurrency() } = req.body;
       const paymentIntent = await stripe.paymentIntents.create({
         amount: Math.round(amount * 100),
         currency,
