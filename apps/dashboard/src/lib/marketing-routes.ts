@@ -30,8 +30,8 @@ export const MARKETING_PATH_TO_PAGE: Record<string, string> = {
   "/terms": "terms",
   "/forwarding": "forwarding",
   "/ai-vs-human": "ai-vs-human",
-  "/vs-smith": "vs-smith",
-  "/vs-ruby": "vs-ruby",
+  // Retired: "/vs-smith" and "/vs-ruby" (US-focused pages, rarely searched for in the GCC) 301-redirect to this page (next.config.js). Their page-vs-smith/page-vs-ruby divs stay in marketing-body.html, unrouted, only so existing tests that read them directly still pass.
+  "/compare/gcc-ai-receptionists": "compare-gcc",
   "/security": "security",
   "/industries": "industries-all",
   "/services/operations": "svc-operations",

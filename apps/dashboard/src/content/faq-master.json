@@ -670,5 +670,65 @@
    "q": "كيف تُعالَج أعطال السيارات؟",
    "a": "يدوّن الموظف المركبة والعطل والوقت، ويُنبّه فريقك إلى حالات العطل."
   }
+ },
+ {
+  "id": "G1",
+  "group": "G",
+  "en": {
+   "q": "What is the best AI receptionist in the UAE?",
+   "a": "It depends on what you need. Ready-made products suit most small and mid-sized businesses. Custom builds suit unusual workflows. Test two or three with real calls in your own dialect before you decide."
+  },
+  "ar": {
+   "q": "ما أفضل موظف استقبال ذكي في الإمارات؟",
+   "a": "يعتمد على حاجتك. المنتجات الجاهزة تناسب أغلب الشركات الصغيرة والمتوسطة، والحلول المبنية حسب الطلب تناسب سير العمل غير المعتاد. جرّب اثنين أو ثلاثة بمكالمات حقيقية وبلهجتك قبل أن تقرر."
+  }
+ },
+ {
+  "id": "G2",
+  "group": "G",
+  "en": {
+   "q": "Which AI receptionist handles Saudi Arabic?",
+   "a": "HallaAI uses Saudi dialect as its standard Arabic and covers other dialects where available. Whatever you choose, test it with real callers from your market."
+  },
+  "ar": {
+   "q": "أي موظف استقبال ذكي يتحدث باللهجة السعودية؟",
+   "a": "تعتمد HallaAI اللهجة السعودية أساساً في العربية وتغطي لهجات أخرى عند توفرها. وأياً كان اختيارك، جرّبه مع متصلين حقيقيين من سوقك."
+  }
+ },
+ {
+  "id": "G3",
+  "group": "G",
+  "en": {
+   "q": "How much does an AI receptionist cost in the UAE?",
+   "a": "HallaAI starts at AED 150 a month for 250 minutes, with prices excluding VAT. Custom-built Arabic voice agents are quoted as projects, and published agency guides put them at roughly AED 44,000–257,000."
+  },
+  "ar": {
+   "q": "كم تكلفة موظف الاستقبال الذكي في الإمارات؟",
+   "a": "تبدأ HallaAI من 150 درهماً شهرياً لـ250 دقيقة، والأسعار لا تشمل ضريبة القيمة المضافة. أما الوكلاء الصوتيون العرب المبنيون حسب الطلب فيُسعَّرون كمشاريع، وتضعها أدلة الوكالات المنشورة في حدود 44,000–257,000 درهماً تقريباً."
+  }
+ },
+ {
+  "id": "G4",
+  "group": "G",
+  "en": {
+   "q": "Can it switch between Arabic and English in one call?",
+   "a": "HallaAI detects the caller's language and switches without a transfer or a hold."
+  },
+  "ar": {
+   "q": "هل يتنقل بين العربية والإنجليزية في المكالمة الواحدة؟",
+   "a": "تتعرف HallaAI على لغة المتصل وتتنقل بين اللغتين دون تحويل أو انتظار."
+  }
+ },
+ {
+  "id": "G5",
+  "group": "G",
+  "en": {
+   "q": "Does it replace my staff?",
+   "a": "No. Most businesses keep their front desk and use the AI for after-hours calls, busy periods and missed calls."
+  },
+  "ar": {
+   "q": "هل يحل محل موظفيّ؟",
+   "a": "لا. تحتفظ أغلب الشركات بمكتب الاستقبال وتستخدم الذكاء الاصطناعي بعد ساعات الدوام وفي أوقات الذروة وللمكالمات الفائتة."
+  }
  }
 ]
