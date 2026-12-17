@@ -6,7 +6,7 @@
 export const PAGE_META: Record<string, [string, string]> = {
   consultancy: ["HallaAI - AI Receptionist, Automation & Consultancy", "HallaAI builds AI systems for GCC businesses: a 24/7 Arabic and English AI receptionist, workflow automation and a fixed-price AI audit."],
   home: ["AI Receptionist for UAE & Saudi: Arabic & English, 24/7", "Answers every call in Arabic and English, books appointments and alerts your team. Live in 15 minutes. From AED 150/month, 14-day free trial."],
-  pricing: ["AI Receptionist Pricing in AED: From AED 150/Month", "Essential AED 150, Professional AED 550, Enterprise AED 1,850 per month. 14-day free trial, no credit card. Prices exclude VAT."],
+  pricing: ["AI Receptionist Pricing in AED: From AED 150/Month", "Essential AED 150, Professional AED 550, Enterprise AED 1,850 per month. Extra minutes AED 0.40 on every plan. 14-day free trial, no credit card."],
   "how-it-works": ["How the AI Receptionist Works: Live in 15 Minutes", "Forward your number, set your hours and rules, and the AI receptionist starts answering in Arabic and English in under 15 minutes."],
   features: ["AI Receptionist Features: Calls, WhatsApp, Booking", "Answering, appointment booking, message taking and call routing in Arabic and English, with a summary emailed after every call."],
   integrations: ["AI Receptionist Integrations: Calendar, CRM, Zapier", "Connect Calendly, Google Calendar, Outlook, HubSpot and Salesforce, plus 5,000+ more apps through Zapier."],
@@ -50,6 +50,7 @@ export const PAGE_META: Record<string, [string, string]> = {
   "vs-smith": ["HallaAI vs Smith.ai: Pricing, Languages, Coverage", "How HallaAI compares with Smith.ai on pricing, languages, Arabic support and 24/7 coverage."],
   "vs-ruby": ["HallaAI vs Ruby Receptionists: Pricing and Languages", "How HallaAI compares with Ruby on pricing, languages, Arabic support and 24/7 coverage."],
   "compare-gcc": ["AI Receptionist in the UAE & Saudi: How HallaAI Compares", "Compare ready-made, custom-built and DIY AI receptionists for UAE and Saudi: pricing, Arabic dialects, WhatsApp, data location. Updated December 2026."],
+  "case-study-medluxe": ["Medluxe Travel Case Study: AI Business Automation", "How an AI crew built by HallaAI runs Medluxe Travel's medical tourism referral business end to end, from enquiry to clinic payout."],
   roi: ["AI Receptionist ROI Calculator - HallaAI", "Estimate what missed calls cost your business each month and what an AI receptionist could return, in AED."],
   privacy: ["Privacy Policy - HallaAI", "How HallaAI collects, uses and protects personal data across the AI receptionist, automation and consultancy services."],
   terms: ["Terms of Use - HallaAI", "The terms that cover all three HallaAI services: AI receptionist, AI business automation and AI consultancy."],

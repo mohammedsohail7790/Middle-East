@@ -86,6 +86,7 @@ export const FOOTER_SECTIONS: Record<FooterSection, FooterColumn[]> = {
         { en: 'Blog', ar: 'المدونة', onclick: "go('blog')" },
         { en: 'Call Forwarding', ar: 'تحويل المكالمات', onclick: "go('forwarding')" },
         { en: 'Compare AI Receptionists', ar: 'قارن موظفي الاستقبال الذكيين', onclick: "go('compare-gcc')" },
+        { en: 'Case Study: Medluxe Travel', ar: 'دراسة حالة: Medluxe Travel', onclick: "go('case-study-medluxe')" },
       ],
     },
   ],
@@ -95,6 +96,7 @@ export const FOOTER_SECTIONS: Record<FooterSection, FooterColumn[]> = {
       links: [
         { en: 'AI Business Automation', ar: 'أتمتة الأعمال بالذكاء الاصطناعي', onclick: "go('svc-operations')" },
         { en: 'Opportunity Audit', ar: 'تدقيق الفرص', onclick: "go('audit-info')" },
+        { en: 'Case Study: Medluxe Travel', ar: 'دراسة حالة: Medluxe Travel', onclick: "go('case-study-medluxe')" },
         { en: 'How We Work', ar: 'كيف نعمل', onclick: "scrollToConsultSection('consult-how')" },
       ],
     },

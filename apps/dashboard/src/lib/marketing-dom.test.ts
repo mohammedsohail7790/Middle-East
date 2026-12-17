@@ -9,7 +9,8 @@ const body = readFileSync(path.resolve(__dirname, "../../public/marketing-body.h
 
 describe("page web addresses", () => {
   it("gives every public page an address that resolves back to the same page", () => {
-    const ids = [...body.matchAll(/<div id="page-([a-z0-9-]+)"/g)].map((m) => m[1]).filter((id) => !["audit", "audit-pay", "audit-paid", "signup", "login"].includes(id));
+    // vs-smith/vs-ruby are retired: they 301-redirect to compare-gcc (next.config.js) and keep no address of their own, but their divs stay for the tests that read them by id directly.
+    const ids = [...body.matchAll(/<div id="page-([a-z0-9-]+)"/g)].map((m) => m[1]).filter((id) => !["audit", "audit-pay", "audit-paid", "signup", "login", "vs-smith", "vs-ruby"].includes(id));
     const noAddress = ids.filter((id) => !pagePath(id));
     expect(noAddress).toEqual([]);
     for (const id of ids) expect(resolveMarketingPage(pagePath(id) as string)).toBe(id);
