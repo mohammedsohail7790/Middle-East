@@ -107,7 +107,7 @@ const CRUMB_NAME: Record<string, string> = {
   faq: "FAQ", intelligence: "AI Automation", "ai-consultancy": "AI Consultancy", "audit-info": "Opportunity Audit", "fit-check": "Fit Check", about: "About", contact: "Contact",
   "industries-all": "Industries", solutions: "Solutions", blog: "Blog", roi: "ROI Calculator", privacy: "Privacy Policy", terms: "Terms of Use", forwarding: "Call forwarding",
   "ai-vs-human": "AI vs Human Receptionist", "vs-smith": "HallaAI vs Smith.ai", "vs-ruby": "HallaAI vs Ruby", "svc-operations": "AI Business Automation",
-  "compare-gcc": "GCC AI Receptionist Comparison",
+  "compare-gcc": "GCC AI Receptionist Comparison", "case-study-medluxe": "Medluxe Travel Case Study",
   "industry-clinics": "Clinics", "industry-legal": "Legal", "industry-insurance": "Insurance", "industry-realtors": "Real estate", "industry-education": "Education",
   "industry-hospitality": "Hospitality", "industry-automotive": "Automotive", "industry-hvac": "Facilities and AC maintenance",
   "solutions-answering": "24/7 AI answering service", "solutions-scheduling": "AI appointment scheduling", "solutions-messages": "AI message taking", "solutions-routing": "AI call routing",
@@ -145,6 +145,7 @@ export const BLOG_POSTS: Record<string, { headline: string; published: string; m
   "blog-per-minute": { headline: "Per-Minute vs Per-Call Pricing for AI Receptionists", published: "2025-01-25", modified: "2026-12-07" },
   // Not a blog post, but reuses this plumbing to get an Article block with dateModified, as the GCC comparison page's own spec asks for.
   "compare-gcc": { headline: "AI Receptionist in the UAE & Saudi: How HallaAI Compares", published: "2026-12-17", modified: "2026-12-17" },
+  "case-study-medluxe": { headline: "Medluxe Travel Case Study: AI Business Automation", published: "2026-12-17", modified: "2026-12-17" },
 };
 
 export function articleJsonLd(pageId: string, description: string): object | null {
