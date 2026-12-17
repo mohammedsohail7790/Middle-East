@@ -88,6 +88,9 @@ const CONSULTANCY_SERVICE = {
   offers: flatOffer("Opportunity Audit", { price: "5000" }),
 };
 
+/** Country-page variant of the receptionist Service: same offers, areaServed narrowed to the one country the page targets. */
+const countryReceptionistService = (country: string) => ({ ...RECEPTIONIST_SERVICE, areaServed: [country] });
+
 /** Service and Offer markup per page: receptionist (and pricing), automation, consultancy (and the audit page). It does not create rich results; it makes the offers machine-readable. */
 const SERVICE_BY_PAGE: Record<string, object> = {
   home: RECEPTIONIST_SERVICE,
@@ -95,6 +98,8 @@ const SERVICE_BY_PAGE: Record<string, object> = {
   intelligence: AUTOMATION_SERVICE,
   "ai-consultancy": CONSULTANCY_SERVICE,
   "audit-info": CONSULTANCY_SERVICE,
+  uae: countryReceptionistService("AE"),
+  "saudi-arabia": countryReceptionistService("SA"),
 };
 
 export function serviceJsonLd(pageId: string): object | null {
@@ -107,7 +112,7 @@ const CRUMB_NAME: Record<string, string> = {
   faq: "FAQ", intelligence: "AI Automation", "ai-consultancy": "AI Consultancy", "audit-info": "Opportunity Audit", "fit-check": "Fit Check", about: "About", contact: "Contact",
   "industries-all": "Industries", solutions: "Solutions", blog: "Blog", roi: "ROI Calculator", privacy: "Privacy Policy", terms: "Terms of Use", forwarding: "Call forwarding",
   "ai-vs-human": "AI vs Human Receptionist", "vs-smith": "HallaAI vs Smith.ai", "vs-ruby": "HallaAI vs Ruby", "svc-operations": "AI Business Automation",
-  "compare-gcc": "GCC AI Receptionist Comparison", "case-study-medluxe": "Medluxe Travel Case Study",
+  "compare-gcc": "GCC AI Receptionist Comparison", "case-study-medluxe": "Medluxe Travel Case Study", uae: "UAE", "saudi-arabia": "Saudi Arabia",
   "industry-clinics": "Clinics", "industry-legal": "Legal", "industry-insurance": "Insurance", "industry-realtors": "Real estate", "industry-education": "Education",
   "industry-hospitality": "Hospitality", "industry-automotive": "Automotive", "industry-hvac": "Facilities and AC maintenance",
   "solutions-answering": "24/7 AI answering service", "solutions-scheduling": "AI appointment scheduling", "solutions-messages": "AI message taking", "solutions-routing": "AI call routing",

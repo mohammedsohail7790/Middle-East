@@ -51,6 +51,8 @@ export const PAGE_META: Record<string, [string, string]> = {
   "vs-ruby": ["HallaAI vs Ruby Receptionists: Pricing and Languages", "How HallaAI compares with Ruby on pricing, languages, Arabic support and 24/7 coverage."],
   "compare-gcc": ["AI Receptionist in the UAE & Saudi: How HallaAI Compares", "Compare ready-made, custom-built and DIY AI receptionists for UAE and Saudi: pricing, Arabic dialects, WhatsApp, data location. Updated December 2026."],
   "case-study-medluxe": ["Medluxe Travel Case Study: AI Business Automation", "How an AI crew built by HallaAI runs Medluxe Travel's medical tourism referral business end to end, from enquiry to clinic payout."],
+  uae: ["AI Receptionist & Automation for UAE Businesses | HallaAI", "Arabic and English AI receptionist for UAE businesses: 24/7 calls and bookings from AED 150/month, plus fixed-price AI automation and consulting."],
+  "saudi-arabia": ["AI Receptionist & Automation for Saudi Businesses | HallaAI", "Arabic and English AI receptionist for Saudi businesses: 24/7 calls and bookings from AED 150/month, plus fixed-price AI automation and consulting."],
   roi: ["AI Receptionist ROI Calculator - HallaAI", "Estimate what missed calls cost your business each month and what an AI receptionist could return, in AED."],
   privacy: ["Privacy Policy - HallaAI", "How HallaAI collects, uses and protects personal data across the AI receptionist, automation and consultancy services."],
   terms: ["Terms of Use - HallaAI", "The terms that cover all three HallaAI services: AI receptionist, AI business automation and AI consultancy."],
