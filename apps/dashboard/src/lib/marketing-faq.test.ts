@@ -26,8 +26,8 @@ const PAGE_IDS: Record<string, string[]> = {
 };
 
 describe("FAQ master copy", () => {
-  it("has all 56 questions in both languages, each with an answer", () => {
-    expect(FAQ_MASTER).toHaveLength(56);
+  it("has all 61 questions in both languages, each with an answer", () => {
+    expect(FAQ_MASTER).toHaveLength(61);
     for (const e of FAQ_MASTER) for (const l of ["en", "ar"] as const) expect(e[l].q && e[l].a, `${e.id} ${l}`).toBeTruthy();
   });
 

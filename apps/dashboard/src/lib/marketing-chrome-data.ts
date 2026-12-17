@@ -85,8 +85,7 @@ export const FOOTER_SECTIONS: Record<FooterSection, FooterColumn[]> = {
         { en: 'ROI Calculator', ar: 'حاسبة العائد على الاستثمار', onclick: "go('roi')" },
         { en: 'Blog', ar: 'المدونة', onclick: "go('blog')" },
         { en: 'Call Forwarding', ar: 'تحويل المكالمات', onclick: "go('forwarding')" },
-        { en: 'vs Smith.ai', ar: 'مقابل Smith.ai', onclick: "go('vs-smith')" },
-        { en: 'vs Ruby', ar: 'مقابل Ruby', onclick: "go('vs-ruby')" },
+        { en: 'Compare AI Receptionists', ar: 'قارن موظفي الاستقبال الذكيين', onclick: "go('compare-gcc')" },
       ],
     },
   ],
@@ -94,7 +93,7 @@ export const FOOTER_SECTIONS: Record<FooterSection, FooterColumn[]> = {
     {
       h: { en: 'Services', ar: 'الخدمات' },
       links: [
-        { en: 'Operations Automation', ar: 'أتمتة العمليات', onclick: "go('svc-operations')" },
+        { en: 'AI Business Automation', ar: 'أتمتة الأعمال بالذكاء الاصطناعي', onclick: "go('svc-operations')" },
         { en: 'Opportunity Audit', ar: 'تدقيق الفرص', onclick: "go('audit-info')" },
         { en: 'How We Work', ar: 'كيف نعمل', onclick: "scrollToConsultSection('consult-how')" },
       ],
