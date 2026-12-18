@@ -209,6 +209,7 @@ html body #marketing-spa-root .pricing-card.popular .pricing-price,html body #ma
 }
 html[dir="rtl"] #marketing-spa-root h1.cx-h1,html[dir="rtl"] #marketing-spa-root h2.cx-h1,html[dir="rtl"] #marketing-spa-root h2.cx-h2,html[dir="rtl"] #marketing-spa-root .cx-a,html[dir="rtl"] #marketing-spa-root .cx-closer,html[dir="rtl"] #marketing-spa-root .cx-triad,html[dir="rtl"] #marketing-spa-root .cx-pprice strong{font-family:'Cairo',sans-serif;letter-spacing:0;font-weight:700;line-height:1.3}
 html[dir="rtl"] #marketing-spa-root h1.cx-h1{font-size:clamp(2.2rem,1.3rem + 3.4vw,3.9rem)}
+html[dir="rtl"] #marketing-spa-root h1.cx-h1.cx-h1-home{font-size:clamp(1.65rem,0.98rem + 2.55vw,2.93rem)}
 html[dir="rtl"] #marketing-spa-root h2.cx-h1-sm{font-size:clamp(2rem,1.3rem + 2.6vw,3.4rem)}
 html[dir="rtl"] #marketing-spa-root h2.cx-h2{font-size:clamp(1.7rem,1.1rem + 2vw,2.7rem)}
 html[dir="rtl"] #marketing-spa-root .cx-a{font-size:1.6rem}
@@ -233,6 +234,7 @@ html body .brand-word span{color:#424245}
 @media (max-width:640px){
   #marketing-spa-root .cx-hero{padding:72px 0 56px}
   #marketing-spa-root h1.cx-h1{font-size:clamp(2.1rem,9.5vw,2.9rem)}
+  #marketing-spa-root h1.cx-h1.cx-h1-home{font-size:clamp(1.58rem,7.1vw,2.18rem)}
   #marketing-spa-root .cx-lead{font-size:1.05rem;margin-top:20px}
   #marketing-spa-root .cx-triad{font-size:1.25rem;margin-top:22px}
   #marketing-spa-root .cx-actions{margin-top:28px}
@@ -261,6 +263,8 @@ html body .brand-word span{color:#424245}
 #marketing-spa-root .cx-herogrid{gap:56px;align-items:center}
 #marketing-spa-root .cx-eyebrow{font-size:1.05rem;letter-spacing:.14em;margin-bottom:20px}
 #marketing-spa-root h1.cx-h1{font-size:clamp(2.2rem,1.2rem + 3.6vw,4.2rem);line-height:1.08}
+/* Hk, 18 Dec: homepage hero only, ~25% smaller than the shared cx-h1 size above. */
+#marketing-spa-root h1.cx-h1.cx-h1-home{font-size:clamp(1.65rem,0.9rem + 2.7vw,3.15rem)}
 #marketing-spa-root h1.cx-h1-sm,#marketing-spa-root h2.cx-h1-sm{font-size:clamp(2rem,1.2rem + 2.6vw,3.4rem)}
 #marketing-spa-root h2.cx-h2{font-size:clamp(1.9rem,1.1rem + 2.4vw,3.1rem)}
 #marketing-spa-root .cx-lead{font-size:1.3rem;margin-top:22px}
@@ -323,8 +327,8 @@ html[lang=ar] .hub-stat-cat{letter-spacing:0;text-transform:none;font-size:.95re
 @media (max-width:900px){.hub-stats{grid-template-columns:1fr 1fr}.hub-stat:nth-child(3){padding-inline-start:0;border-inline-start:0}.hub-stat:nth-child(n+3){border-top:1px solid rgba(18,20,23,.14);margin-top:16px;padding-top:24px}}
 
 /* Header logo: Halla AI dark lockup image */
-.logo .brand-logo-img{display:block;height:50px;width:auto;border-radius:8px}
-@media (max-width:900px){.logo .brand-logo-img{height:42px}}
+.logo .brand-logo-img{display:block;height:38px;width:auto;border-radius:8px}
+@media (max-width:900px){.logo .brand-logo-img{height:32px}}
 
 /* Legal pages (Security, Privacy, Terms): tighter space between the title block and the first card. */
 #page-security .page-hero, #page-privacy .page-hero, #page-terms .page-hero { padding-bottom: 8px; }
@@ -385,6 +389,12 @@ html body #page-fit-check .section{padding:20px 0 72px!important}
 
 /* reading column: articles and documents */
 #marketing-spa-root .cx-doc{max-width:740px}
+/* Hk, 18 Dec: case-study Challenge/What we built/Result as distinct numbered cards. */
+#marketing-spa-root .cx-cs-cards{max-width:740px;display:flex;flex-direction:column;gap:28px}
+#marketing-spa-root .cx-cs-card{max-width:none;position:relative;background:#fff;border:1px solid rgba(18,20,23,.1);border-radius:14px;padding:40px 44px 32px}
+#marketing-spa-root .cx-cs-card h2{margin-top:0}
+#marketing-spa-root .cx-cs-num{font-family:var(--font-display);font-size:1rem;font-weight:700;letter-spacing:.08em;color:#85631F;margin-bottom:10px}
+@media (max-width:640px){#marketing-spa-root .cx-cs-card{padding:28px 24px 24px}}
 #marketing-spa-root .cx-doc h2{font-family:var(--font-display);font-weight:600;font-size:2rem;line-height:1.15;margin:56px 0 16px;color:#121417}
 #marketing-spa-root .cx-doc h2:first-child{margin-top:0}
 #marketing-spa-root .cx-doc h3{font-size:1.15rem;font-weight:700;margin:32px 0 8px;color:#121417}
@@ -485,7 +495,8 @@ html body #marketing-spa-root footer .footer-cta p{margin:0;font-size:14px;line-
 html body #marketing-spa-root footer .footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta h3,html body #marketing-spa-root footer .footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta h3 span{color:#fff!important;font-size:22px!important}
 html body #marketing-spa-root footer .footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta p,html body #marketing-spa-root footer .footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta.footer-cta p span{color:#d5d8dd!important;font-size:14px!important}
 html body #marketing-spa-root footer .footer-cta .btn{flex-shrink:0;padding:13px 26px;font-size:15px}
-html body footer .footer-grid{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(auto-fit,minmax(150px,1fr));gap:32px 28px;margin-bottom:36px;align-items:start}
+/* Hk, 18 Dec: fixed column count, not auto-fit — auto-fit let the last column (Company) wrap alone onto its own row under the brand column on the AI Receptionist page (4 link columns + Company = 5, one more than fits with minmax(150px)). */
+html body footer .footer-grid{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(5,minmax(110px,1fr));gap:32px 28px;margin-bottom:36px;align-items:start}
 html body footer .footer-brand p{max-width:280px;margin:14px 0 0;line-height:1.6}
 html body footer .footer-col h5{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1d1d1f}
 html body footer .footer-col .flink{font-size:13px;padding:5px 0;line-height:1.4}
