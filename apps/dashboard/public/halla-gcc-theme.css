@@ -266,7 +266,8 @@ html body .brand-word span{color:#424245}
 #marketing-spa-root h1.cx-h1{font-size:clamp(2.2rem,1.2rem + 3.6vw,4.2rem);line-height:1.08}
 /* Hk, 18 Dec: homepage hero only, ~25% smaller than the shared cx-h1 size above. */
 #marketing-spa-root h1.cx-h1.cx-h1-home{font-size:clamp(1.65rem,0.9rem + 2.7vw,3.15rem)}
-#marketing-spa-root h1.cx-h1-sm,#marketing-spa-root h2.cx-h1-sm{font-size:clamp(2rem,1.2rem + 2.6vw,3.4rem)}
+/* Mohammed, 19 Dec: the shared cx-h1-sm headline (country pages, feature pages) was reading too large on desktop. */
+#marketing-spa-root h1.cx-h1-sm,#marketing-spa-root h2.cx-h1-sm{font-size:clamp(1.65rem,1rem + 2.1vw,2.8rem)}
 /* Mohammed, 18 Dec: the Medluxe case-study headline only, ~25% smaller than the shared cx-h1-sm size above. */
 #marketing-spa-root h1.cx-h1.cx-h1-sm.cx-h1-cs{font-size:clamp(1.5rem,0.9rem + 1.95vw,2.55rem)}
 #marketing-spa-root h2.cx-h2{font-size:clamp(1.9rem,1.1rem + 2.4vw,3.1rem)}
@@ -393,7 +394,7 @@ html body #page-fit-check .section{padding:20px 0 72px!important}
 /* reading column: articles and documents */
 #marketing-spa-root .cx-doc{max-width:740px}
 /* Hk, 18 Dec: case-study Challenge/What we built/Result as distinct numbered cards. */
-#marketing-spa-root .cx-cs-cards{max-width:740px;display:flex;flex-direction:column;gap:28px}
+#marketing-spa-root .cx-cs-cards{max-width:960px;display:flex;flex-direction:column;gap:28px}
 #marketing-spa-root .cx-cs-card{max-width:none;position:relative;background:#fff;border:1px solid rgba(18,20,23,.1);border-radius:14px;padding:40px 44px 32px}
 #marketing-spa-root .cx-cs-card h2{margin-top:0}
 #marketing-spa-root .cx-cs-num{font-family:var(--font-display);font-size:1rem;font-weight:700;letter-spacing:.08em;color:#85631F;margin-bottom:10px}
